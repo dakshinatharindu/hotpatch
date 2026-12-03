@@ -1,0 +1,25 @@
+{
+  "name": "hotpatch-dev",
+  "dockerComposeFile": ["../docker/compose.yaml"],
+  "service": "dev",
+  "workspaceFolder": "/workspace",
+  "remoteUser": "dev",
+  // The image is already built with the host UID (via docker/.env); re-mapping it would
+  // break ownership of the LLVM 13 build tree that AutoPatch's scripts rebuild.
+  "updateRemoteUserUID": false,
+  "initializeCommand": "scripts/dev.sh init",
+  "shutdownAction": "none",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "anthropic.claude-code",
+        "llvm-vs-code-extensions.vscode-clangd",
+        "ms-python.python"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/opt/venv/bin/python",
+        "clangd.path": "/usr/lib/llvm-22/bin/clangd"
+      }
+    }
+  }
+}

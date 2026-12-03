@@ -1,0 +1,91 @@
+{
+ "10021_hand_edited": {
+  "obj": {
+   "unstripped_bytes": 960,
+   "stripped_bytes": 528,
+   "text_bytes": 24,
+   "text_relocs": 0
+  },
+  "shipped_obj_bytes": 960,
+  "paper_mem_b": 528,
+  "unstripped_equals_shipped_obj": true
+ },
+ "10062_2": {
+  "lines": [
+   38,
+   39,
+   40
+  ],
+  "exact": false,
+  "exact_ignoring_lines": false,
+  "exact_vs_shipped_bc": false,
+  "equal_after_O2": true,
+  "trigger": {
+   "path": "adjacent",
+   "kind": "C",
+   "line": "38",
+   "block": "do.end",
+   "traced_output_identical": true
+  },
+  "shipped_obj_bytes": 388,
+  "shipped_recompiled_stripped_bytes": 388,
+  "sum_with_10062_stripped": 780,
+  "paper_mem_b_10062": 780
+ },
+ "pc_evaluation_10021": {
+  "shipped": {
+   "returncode": 0,
+   "stdout_without_timing": [
+    "Welcome to AutoPatch Artifact",
+    "Compiling main program to bytecode ...",
+    "Lininkg main and generated hotpatch ...",
+    "Generating executable file ...",
+    "Executing the final program",
+    "Hello, Welcome to AutoPatch!",
+    "Starting the process!",
+    "Process is done!",
+    "Congratulations! :) Process is successful!"
+   ],
+   "success": true
+  },
+  "regenerated": {
+   "returncode": 0,
+   "stdout_without_timing": [
+    "Welcome to AutoPatch Artifact",
+    "Compiling main program to bytecode ...",
+    "Lininkg main and generated hotpatch ...",
+    "Generating executable file ...",
+    "Executing the final program",
+    "Hello, Welcome to AutoPatch!",
+    "Starting the process!",
+    "Process is done!",
+    "Congratulations! :) Process is successful!"
+   ],
+   "success": true
+  },
+  "same_output": true
+ },
+ "host_probe": [
+  {
+   "call": "10023 benign shift=0",
+   "expected": "PASS",
+   "op": "1",
+   "ret": "-22",
+   "got": "DROP"
+  },
+  {
+   "call": "10062 benign bytes=2",
+   "expected": "PASS",
+   "op": "0",
+   "ret": "0",
+   "got": "PASS"
+  },
+  {
+   "call": "10062 malicious bytes=4",
+   "expected": "DROP",
+   "op": "1",
+   "ret": "-22",
+   "got": "DROP"
+  }
+ ]
+}

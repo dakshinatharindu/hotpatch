@@ -1,0 +1,40 @@
+# Use through scripts/dev.sh, which writes docker/.env (HOST_UID, HOST_GID, CLAUDE_STATE_DIR).
+name: hotpatch
+
+services:
+  dev:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: dev
+      args:
+        USER_UID: ${HOST_UID:-1000}
+        USER_GID: ${HOST_GID:-1000}
+    image: hotpatch-dev:latest
+    hostname: hotpatch-dev
+    user: dev
+    working_dir: /workspace
+    volumes:
+      - ..:/workspace
+      # Claude Code state (login, settings, session history, memory). Host directory, so it
+      # survives image rebuilds, `compose down` and `docker volume prune`.
+      - ${CLAUDE_STATE_DIR:-${HOME}/.claude-hotpatch}:/home/dev/.claude
+    # ASan/LSan and gdb need ptrace.
+    cap_add: [SYS_PTRACE]
+    security_opt: [seccomp=unconfined]
+    stdin_open: true
+    tty: true
+    command: sleep infinity
+
+  extractfix:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: extractfix
+    image: hotpatch-extractfix:latest
+    profiles: [extractfix]
+    volumes:
+      - ..:/workspace
+    stdin_open: true
+    tty: true
+    command: /bin/bash

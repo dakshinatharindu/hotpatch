@@ -1,0 +1,89 @@
+--- /opt/AutoPatch/Passes/AutoPatchSecondPass/AutoPatchSecondPass.cpp	2026-12-02 07:38:20.918577589 +0000
++++ traced.cpp	2026-12-02 16:21:50.208995011 +0000
+@@ -2544,6 +2544,36 @@
+     }
+   }
+ 
++  // ---- B1 trace (added by day-zero project; prints only, no logic change) ----
++  Instruction *apTracedTramp = nullptr;
++  static Instruction *apTrampIn(BasicBlock *BB) {
++    for (auto &I : *BB)
++      if (auto *CI = dyn_cast<CallInst>(&I))
++        if (CI->getCalledFunction() && CI->getCalledFunction()->getName() == "TRAMPOLINE_FUNCTION")
++          return CI;
++    return nullptr;
++  }
++  // Classify a trampoline by the FirstPass rule that inserted it:
++  // F = right after a call, E = entry block, C = in/at exit of a loop, I = if-block.
++  static void apTrace(const char *path, Instruction *T, LoopInfo &LI, Function &F) {
++    if (!T) { errs() << "AP_TRIGGER path=" << path << " kind=none\n"; return; }
++    BasicBlock *BB = T->getParent();
++    Instruction *prev = T->getPrevNonDebugInstruction();
++    std::string kind = "?";
++    if (prev && isa<CallInst>(prev)) kind = "F";
++    else if (BB == &F.getEntryBlock()) kind = "E";
++    else if (LI.getLoopFor(BB)) kind = "C";
++    else {
++      bool loopExit = false;
++      for (BasicBlock *P : predecessors(BB)) if (LI.getLoopFor(P)) loopExit = true;
++      if (loopExit) kind = "C";
++      else if (BB->getName().contains("if")) kind = "I";
++    }
++    errs() << "AP_TRIGGER path=" << path << " kind=" << kind << " line=" << getSourceCodeLine(T)
++           << " block=" << BB->getName() << "\n";
++  }
++  // ---- end B1 trace ----
++
+   bool runOnFunction(Function &F) override
+   {
+     // debug << "Enter to function"
+@@ -2673,7 +2703,7 @@
+                 //debug << "String:  " << name << "\n";
+                 if(name == "TRAMPOLINE_FUNCTION"){
+                   //debug << "*********The Patching is Done********"<< "\n";
+-                  done = true;
++                  done = true; apTracedTramp = ins2;
+                   //break;
+                 }
+               }
+@@ -2689,7 +2719,7 @@
+                 //debug << "String:  " << name << "\n";
+                 if(name == "TRAMPOLINE_FUNCTION"){
+                   //debug << "*********The Patching is Done********"<< "\n";
+-                  done = true;
++                  done = true; apTracedTramp = ins3;
+                   //break;
+                 }
+               }
+@@ -2761,6 +2791,7 @@
+     // }
+ 
+     if(done){
++      apTrace("adjacent", apTracedTramp, LI, F);
+       // debug << "Trampoline are near the patch, so you don't need change the place of the patch. :)"<< "\n";
+       // debug << "\n \n*********************Congratulations :)***************************\n";
+       // debug << "*********************The Patching is Done***************************"<< "\n";
+@@ -2832,6 +2863,7 @@
+               BasicBlock *BB_P = BB_firstLine;//The basic block of the first line of the patch
+               auto b = findBBs(BB_CP, BB_P, F, DT, PDT,true);//Find basic blocks between "call patch" and "patch"
+               patchAnalyze();
++              apTrace("loop-nested", apTrampIn(BB_CP), LI, F);
+               backwardAnalyze(b, lineNumPatch, linenum_CP, BB_CP, BB_P, F, DT, PDT, LI, BB_End);
+             }else{
+               // debug << "This is TRAMPOLINE in the loop including if. \n";
+@@ -2843,6 +2875,7 @@
+               BasicBlock *BB_P = BB_firstLine;//The basic block of the first line of the patch
+               auto b = findBBs(BB_CP, BB_P, F, DT, PDT,true);//Find basic blocks between "call patch" and "patch"
+               patchAnalyze();
++              apTrace("loop-header", apTrampIn(BB_CP), LI, F);
+               backwardAnalyze(b, lineNumPatch, linenum_CP, BB_CP, BB_P, F, DT, PDT, LI, BB_End);
+             }
+           }
+@@ -2872,6 +2905,7 @@
+         patchAnalyze();
+ 
+         //Start from the patch instruction and go backward and analyze all the instructions
++        apTrace("postdom", apTrampIn(BB_CP), LI, F);
+         backwardAnalyze(b, lineNumPatch, linenum_CP, BB_CP, BB_P, F, DT, PDT, LI, BB_End);
+ 
+         // for(const auto& elem : triggerInfoPDT)

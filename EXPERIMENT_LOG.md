@@ -1,0 +1,124 @@
+# Experiment log
+
+Append-only. One entry per session: date, what ran, result, surprises, next step.
+
+## 2026-12-02 — Dev container (pre-E0) + E0 environment check
+
+**What ran**
+- Read AutoPatch's README, Passes/README, Scripts/*.sh, "LLVM Modifications" (commit `9ab6ba0`)
+  and the ExtractFix demo PDF (https://extractfix.github.io/demo.pdf).
+- Built `docker/Dockerfile` target `dev` (`hotpatch-dev`, 9.9 GB). The LLVM 13 build (clang +
+  compiler-rt, X86+ARM, assertions) took 383 s of ninja on 20 cores.
+- Pulled `gaoxiang9430/extractfix:demo` (image created 2020-04-04, 6.6 GB) as target
+  `extractfix`.
+- `scripts/check_env.sh` → `results/e0/env.txt`: 0 failed checks.
+- `scripts/smoke_autopatch.sh`: PCEvaluation `Script.sh` links the shipped
+  `Hotpatch_CVE_10021.bc` and runs ("Process is successful"). `Script_withoutlink.sh` fails
+  with an undefined `filter_10021`, as the authors intended. AutoPatchFirstPass on
+  CVE-2020-10021 `patchedFunc.c` (is-patched=false) inserted 6 trampolines.
+- AutoPatch's own `Scripts/instrument.sh`, run unmodified (answer `false`), works:
+  ninja rebuilds only the pass (2 steps), then opt runs.
+- `scripts/smoke_extractfix.sh`: ExtractFix fixes libtiff-5321 with the patch the PDF gives,
+  `for (s;(((s)<(spp))&&((s)<=(7))); s++)` (constraint `s >= spp || s < 8`). It also emits a
+  second candidate in `result1`.
+
+**Versions**: LLVM 22.1.8 (PATH), LLVM 13.0.1 + AutoPatch mods (`*-13`), KLEE 3.1 (Z3 4.8.12
+lib), Python 3.12.16, angr 10.0.7, z3-solver 5.3.3, arm-none-eabi-gcc 10.3.1, QEMU 6.2.0,
+Claude Code 2.1.334.
+
+**Surprises**
+- AutoPatch's README puts the passes in `Transforms/`, but its scripts copy them to
+  `Transforms/AutoPatch/<Pass>/`. A symlink fixes this (DECISIONS.md).
+- AutoPatch's `LLVM_ENABLE_PROJECTS` includes `tools`, and its apt list includes clang-9. Neither
+  works on 22.04, and neither is needed.
+- The ExtractFix PDF says its output goes to `demo/result0` and `demo/logs`. The image actually
+  writes to `demo/libtiff-5321/result{0,1}`. ExtractFix also prints "execution time (in
+  minutes) is: 42.04" for a run that took about 1 min wall-clock, so the unit label looks wrong
+  (probably seconds).
+- The ExtractFix patch carries `LOWFAT_*` instrumentation noise, as the PDF warns.
+- The AutoPatch CVE dataset does not record the official-patch line numbers that
+  `instrument.sh`/`analysis.sh` ask for. We will have to recover them from the upstream fixes
+  (E1).
+- The first build died on an archive.ubuntu.com timeout. We added apt retries.
+
+**Next step**: CLAUDE.md checklist item 3, asking before cloning RapidPatch into
+`third_party/`. Then E1 for CVE-2020-10062 and CVE-2020-10063.
+
+## 2026-12-02 (session 2) — B1: reproduce AutoPatch's board-independent results
+
+**What ran** (`experiments/b1_autopatch_repro/`, all with the original pass `.so` files, `/opt/AutoPatch`
+untouched; whole pipeline reruns in ~25 s):
+- `recover_inputs.py`: the artifact does not record the analysis.sh inputs (patch lines,
+  filter/replace). Searched every contiguous line range × {filter, replace} per shipped hotpatch,
+  replaying AutoPatchSecondPass on the *shipped* `patchedFunc-inst.bc`; kept exact output matches.
+  → `results/b1/recovered_inputs.json`. Chosen inputs in `inputs.csv` (method: manual pick from
+  the automated match set).
+- `trace_pass/`: copy of AutoPatchSecondPass + print statements (`make_traced.py`, 35 added lines,
+  no logic change) to report which trampoline was chosen (paper's "Trigger"). Its hotpatches are
+  byte-identical to the original `.so` in 26/26 runs.
+- `run.py 30`: per case, (a) replay on the shipped instrumented IR, (b) from today's
+  `patchedFunc.c` through both passes; compare with shipped hotpatch; time passes (30 runs);
+  compile as analysis.sh does → `results/b1/autopatch_repro.{csv,json}`,
+  `autopatch_extras.json`, `autopatch_summary.json`. Paper values: `paper_table4.csv`
+  (Table 4, arXiv 2408.15372v1).
+
+**Result vs paper Table 4 (13 hotpatches = 12 CVEs, 16528 has two)**
+
+| Paper claim | Reproduced? |
+|---|---|
+| Hotpatch generated for all 13 | yes, 13/13 |
+| Hotpatch content (shipped `Results/`) | replay exact 11/13 (+10021 exact vs shipped `.bc`); 13/13 equal after `opt -O2`; from source 13/13 equal after `-O2` |
+| Trigger column (E/C/I) | **13/13** (E 9, C 3, I 1), replay and from source |
+| Memory (B) | 11/13 directly; 13/13 once two cases are explained (below) |
+| Analysis time, mean 0.59 ms/CVE (0.55 per hotpatch), max 0.9 | ours 0.23 ms mean, max median 0.3 ms (Core Ultra 7 265F); same order |
+| Instrumentation time, mean 0.15 ms/function | ours 0.06 ms |
+| IR lines | 4/13 equal, 7/13 within ±1 (our metric: instruction lines in all function bodies) |
+| PCEvaluation (10021 on PC) | runs with shipped and with regenerated hotpatch, same output |
+
+**Not reproduced (skipped or impossible)**
+- Board-only: hotpatch exec time, dispatch overhead, trampoline cycles, app latency increase,
+  Table 5 cross-board. Skipped as agreed.
+- Instrumentation memory overhead (Zephyr 11 %, FreeRTOS 8 %): needs the authors' instrumented
+  RTOS builds, which are not in the artifact.
+- Effectiveness 56/62 and Appendix Table 7 (50 CVEs): the artifact has inputs only for the 13
+  Table 4 hotpatches.
+- "Patch lines" column: taken from RapidPatch per the paper, not produced by AutoPatch.
+
+**Surprises**
+- Memory (B) = size of the analysis.sh `.o` after LLVM 13 `llvm-strip --strip-all`, a step not
+  in analysis.sh (the paper says "executable file"). Compile+strip of the shipped `.bc`
+  reproduces 10/13 shipped `.o` byte for byte; the other shipped `.o` are unstripped (16524, 10062)
+  or older (10021). Stripping drops the symbol table and all relocations; 16528_1 and 16528_2 each
+  have 4 `.text` relocations that the stripped object no longer carries.
+- 10021: shipped `Hotpatch_CVE_10021.ll` does not parse. A dead `load n` was deleted by hand,
+  leaving a numbering gap. The shipped `.bc` still has it (equals our replay). The hand-edited
+  version compiles to the shipped `.o` (960 B) and to the paper's 528 B stripped; ours is 532 B.
+- 10062: paper's 780 B = 392 (line-25 check) + 388 (line-38 check, shipped as `10062_2`): two
+  hotpatches counted as one.
+- 10063 and 10062_2 were made by an older pass version (no r3/r6/r7 prologue loads, unnamed
+  allocas): same filter after `-O2`, not textually equal.
+- 6/13 dataset sources drifted from the IR shipped beside them (5 line shifts; 10028 gained a
+  `printf`). FirstPass with recovered inputs reproduces all 13 shipped `-inst.ll` exactly.
+- The pass output is often insensitive to the patch lines: e.g. 22/30 ranges for 2784 and 61/306
+  for 16524 give the identical hotpatch (single-trampoline functions: everything from entry to the
+  check is copied).
+- Live values are bound positionally: the k-th local used by the patch = `r[k % 4]` of the
+  exception frame, whatever register or stack slot holds it. Bug: `r3` is loaded from slot 2 (r2).
+  It reaches a read in 1/13 (10023); in 16524, 10028, 17445 the r3 local is overwritten first.
+- Redirect target is hard-coded `pc + 4`; analysis.sh asks for an offset but never passes it.
+- 10023 (replace) hotpatch, identical to shipped: loop index `i` from the wrong slot, `j`
+  uninitialized (feeds memmove src and length), and op = DROP stored in the block every path
+  reaches. Host probe (`pc_probe.c`): DROP for a benign frame (shift = 0). 10062 behaves as
+  expected (PASS bytes=2, DROP bytes=4). Probe 2/3 as expected. The paper's functional
+  equivalence claim rests on manual review only.
+- Dataset functions are reductions of RapidPatch's eBPF filters (raw offsets such as
+  `pxNetwork + 24`, uninitialized locals), not upstream code. They can't serve as our benchmark
+  (consistent with CLAUDE.md).
+
+**For the day-zero project**
+- The analysis pass is deterministic and replayable, a usable baseline for E2/E4.
+- 9/13 triggers are the function entry: in these reductions the patch point is trivially close.
+  E2 on real upstream functions will tell whether that holds.
+- AutoPatch does not solve value binding (positional r0–r3). That is our -Os open question.
+
+**Next step**: B2, reproduce ExtractFix's demo results (image `extractfix`). Then E1.

@@ -1,0 +1,6 @@
+# Python deps for /opt/venv (resolved versions are frozen into /opt/venv/requirements.lock in the image)
+angr
+z3-solver
+pyyaml
+pandas
+matplotlib

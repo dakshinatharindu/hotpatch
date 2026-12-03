@@ -1,0 +1,63 @@
+# Decisions
+
+One line of rationale per choice. Newest at the bottom.
+
+## Environment (2026-12-02)
+
+- **Single `dev` image on Ubuntu 22.04.** AutoPatch was evaluated on 22.04, and LLVM 13 (incl.
+  compiler-rt) is known to build there with GCC 11. Newer GCC/glibc break LLVM 13 headers.
+- **LLVM 13 pinned to tag `llvmorg-13.0.1`** instead of the moving `release/13.x` branch, for
+  reproducibility. 13.0.1 was the last 13.x release.
+- **AutoPatch pinned to commit `9ab6ba0`** (main HEAD on 2026-12-02).
+- **LLVM 13 build follows AutoPatch's Passes/README.md**, with three changes that leave the
+  passes as they are: `tools` removed from `LLVM_ENABLE_PROJECTS` (not a project; cmake rejects
+  it), `LLVM_INCLUDE_BENCHMARKS=OFF` (does not compile with GCC 11), and link jobs capped at 2
+  (RAM).
+- **The LLVM 13 build tree stays in the image, owned by `dev`.** AutoPatch's scripts copy the
+  pass source into the tree and re-run `ninja` each time.
+- **`Transforms/AutoPatch -> .` symlink.** The README puts the passes in `Transforms/`, but the
+  scripts copy to `Transforms/AutoPatch/<Pass>/`. The symlink satisfies both, so the scripts
+  run unmodified.
+- **AutoPatch's apt list trimmed.** `clang-9`/`llvm-9` are not in jammy and the scripts never
+  use them. `python2-minimal` is unused. CMake is jammy's 3.22, not 3.26 (both LLVM 13 and
+  KLEE 3.1 accept it).
+- **LLVM 13 tools are exposed only as `<tool>-13`.** Unversioned names stay LLVM 22, as
+  CLAUDE.md requires.
+- **KLEE 3.1 is built against the AutoPatch LLVM 13 tree,** not a separate LLVM 13. One bitcode
+  producer for KLEE, the AutoPatch passes and `clang-13`.
+- **Python 3.12 via uv in `/opt/venv`.** Jammy's 3.10 is below what current angr supports.
+  Resolved versions are frozen into `/opt/venv/requirements.lock`.
+- **ExtractFix = the authors' `gaoxiang9430/extractfix:demo` image, unchanged.** There is no
+  public source. It is a baseline only.
+- **Claude Code state lives in a host bind mount (`~/.claude-hotpatch` →
+  `CLAUDE_CONFIG_DIR`).** It survives rebuilds, `compose down` and volume prunes. The binary is
+  installed in the image.
+- **Container UID/GID = host UID/GID (build args).** Files written to `/workspace` stay owned by
+  the host user. The devcontainer has `updateRemoteUserUID=false` so it won't re-chown the
+  LLVM tree.
+- **apt retries (`Acquire::Retries 5`) in the dev stage.** The first build failed on a mirror
+  timeout. They are placed after the LLVM 13 layers so they don't invalidate them.
+- **angr 10.x accepted as-is.** claripy now ships inside angr (`angr.claripy`). The unicorn
+  engine is not installed; it is optional and only speeds up concrete execution.
+- **Two Z3s.** KLEE links jammy's `libz3.so.4` (4.8.12). `z3` on PATH and the Python bindings
+  come from the venv's z3-solver (5.3.3). Don't compare solver timings across the two.
+
+## Baseline reproduction (2026-12-02)
+
+- **Baselines are `B<n>`, ours are `E<n>`.** B1 = AutoPatch, B2 = ExtractFix; same layout
+  (`experiments/bN_*/`, `results/bN/`). Keeps reproduction numbers apart from our own.
+- **Unrecorded AutoPatch inputs recovered by search, not guessed.** All contiguous line ranges ×
+  {filter, replace}; only inputs whose output equals the shipped hotpatch count. Among matches we
+  list the official check's lines (`if` to closing brace) in `inputs.csv`.
+- **Three comparison levels:** exact (normalized IR incl. source lines), exact vs the shipped `.bc`
+  (the `.ll` can be hand-edited), and equal after `opt-13 -O2` + value renaming (pass-version noise).
+- **Trigger from a traced copy of the pass,** generated from the untouched source by
+  `make_traced.py` (prints only). Accepted only because its output is byte-identical to the
+  original `.so`.
+- **Hotpatch memory = LLVM 13 `llvm-strip --strip-all` size of analysis.sh's `.o`.** This
+  reproduces the shipped objects byte for byte and the paper's column. Unstripped size and relocations
+  are recorded too.
+- **Pass time = `-time-passes` wall time of the pass,** median/mean over 30 runs. Resolution is
+  0.1 ms, like the paper's numbers. Process time (what analysis.sh prints) is not comparable.
+- **IR lines = instruction lines in all function bodies of the hotpatch.** Our reading of the
+  paper's column; it matches 5/13 shipped files exactly, so treat comparisons as approximate.

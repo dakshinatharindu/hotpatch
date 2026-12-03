@@ -1,0 +1,113 @@
+subject,id,correctness,bug_report,developer_fix,data,displayed_patch
+Libtiff,CVE-2016-5321,Syntactic equivalent,http://bugzilla.maptools.org/show_bug.cgi?id=2558,https://github.com/vadz/libtiff/commit/d9783e4,libtiff-5321,for (col = 0; col
+Libtiff,CVE-2014-8128,Semantically equivalent,http://bugzilla.maptools.org/show_bug.cgi?id=2489,https://github.com/vadz/libtiff/commit/3206e0c,libtiff-8128,"rows[0] = br + bpr*sy;
+	err += step;
+-   while (err >= limit)
++   while (err >= limit && nrows"
+Libtiff,CVE-2016-3186,Syntactic equivalent,https://bugzilla.redhat.com/show_bug.cgi?id=1319503,https://bugzilla.redhat.com/attachment.cgi?id=1144235&action=diff,libtiff-3186,-  while ((count = getc(infile)) && count = 0 && count
+Libtiff,CVE-2016-5314,Fail,http://bugzilla.maptools.org/show_bug.cgi?id=2554,https://github.com/vadz/libtiff/commit/391e77f,,---
+Libtiff,CVE-2016-9273,Fail,http://bugzilla.maptools.org/show_bug.cgi?id=2587,https://github.com/vadz/libtiff/commit/d651abc,,---
+Libtiff,bugzilla 2633,Plausible,http://bugzilla.maptools.org/show_bug.cgi?id=2633,https://github.com/vadz/libtiff/commit/5ed9fea,libtiff-2633,"//define global variable to record buffer size/base
+-    malloc(size);
++    global_size_cp = size;
++    malloc(global_size_cp);
+
+// patch based on predefined global buffer size/base 
+-    for (; cc"
+Libtiff,CVE-2016-10094,Plausible,http://bugzilla.maptools.org/show_bug.cgi?id=2640,https://github.com/vadz/libtiff/commit/c715336,libtiff-10094,"//define global variable to record buffer size/base
+-    malloc(size);
++    global_size_buffer = size;
++    malloc(global_size_buffer);
+
+// patch based on predefined global buffer size/base 
+     int retTIFFReadRawTile;
+     /* Ignore EOI marker of JpegTables */
+     _TIFFmemcpy(buffer, jpt, count - 2);
+-    bufferoffset += count - 2;
++    bufferoffset = (-1+(global_size_buffer-count));
+     /* Store last 2 bytes of the JpegTables */"
+Libtiff,CVE-2017-7601,Plausible,http://bugzilla.maptools.org/show_bug.cgi?id=2648,https://github.com/vadz/libtiff/commit/0a76a8,libtiff-7601,"+        if( td->td_bitspersample > 64 )
++        {
++            return (0);
++        }"
+Libtiff,CVE-2016-3623,Semantically equivalent,http://bugzilla.maptools.org/show_bug.cgi?id=2569,https://github.com/vadz/libtiff/commit/bd024f0,libtiff-3623,+    if (vertSubSampling == 0) return 1;
+Libtiff,CVE-2017-7595,Semantically equivalent,http://bugzilla.maptools.org/show_bug.cgi?id=2653,https://github.com/vadz/libtiff/commit/47f2fb6,libtiff-7595,+    if (sp->h_sampleing == 0) return 1;
+Libtiff,bugzilla 2611,Semantically equivalent,http://bugzilla.maptools.org/show_bug.cgi?id=2611,https://github.com/vadz/libtiff/commit/43bc25,libtiff-2611,"-    if (cc%sp->bytes_per_line!=0)
++    if (sp->bytes_per_line == 0 || cc%sp->bytes_per_line!=0)"
+Binutils,CVE-2018-10372,Plausible,https://bugzilla.gnome.org/show_bug.cgi?id=763071,https://sourceware.org/git/gitweb.cgi?p=binutils-gdb.git;h=6aea08d,binutils-10372,"//define global variable to record buffer size/base
+-    signature = malloc(size);
++    global_size_signature = size;
++    signature = malloc(global_size_signature);
++    global_base_signature = signature;
+
+// patch based on predefined global buffer size/base 
+-    if (!do_display)
++    if (((!(!((0)==(do_display))))&&((8)"
+Binutils,CVE-2017-15025,Semantically equivalent,https://bugzilla.gnome.org/show_bug.cgi?id=758605,https://sourceware.org/git/gitweb.cgi?p=binutils-gdb.git;h=d8010d3,binutils-15025,"case DW_LNS_const_add_pc:
++    if (lh.line_range == 0)
++        return 0;"
+Libxml2,CVE-2016-1834,Plausible,https://bugzilla.gnome.org/show_bug.cgi?id=763071,https://gitlab.gnome.org/GNOME/libxml2/commit/8fbbf5513d609c1770b391b99e33314cd0742704,libxml2-1834,-    if (len Max+size))
+Libxml2,CVE-2016-1838,Plausible,https://bugzilla.gnome.org/show_bug.cgi?id=758588,https://gitlab.gnome.org/GNOME/libxml2/commit/db07dd6,libxml2-1838,"//define global variable to record buffer size/base
+-    malloc(size);
++    global_size_cur = size;
++    malloc(global_size_cur);
+
+// patch based on predefined global buffer size/base 
+-    if ((tlen > 0) && (xmlStrncmp(ctxt->input->cur, ctxt->name, tlen) == 0)) {
++    if (((((0)input->cur[tlen] == '>') {"
+Libxml2,CVE-2016-1839,Fail,https://bugzilla.gnome.org/show_bug.cgi?id=758605,https://gitlab.gnome.org/GNOME/libxml2/commit/a820dbe,,---
+Libxml2,CVE-2012-5134,Syntactic equivalent,https://bugs.chromium.org/p/chromium/issues/detail?id=158249,https://gitlab.gnome.org/GNOME/libxml2/commit/6a36fbe,libxml2-5134,"if ((in_space) && (normalize)) {
+-    while (buf[len - 1] == 0x20) len--;
++    while ((len > 0) && (buf[len - 1] == 0x20)) len--;    
+ }
+ buf[len] = 0;"
+Libxml2,CVE-2017-5969,Syntactic equivalent,https://bugzilla.gnome.org/show_bug.cgi?id=778519,"https://gitlab.gnome.org/GNOME/libxml2/commit/
+94691dc8",libxml2-5969,"-    	    if ((content->c2->type == XML_ELEMENT_CONTENT_OR) ||
+-    	        ((content->c2->type == XML_ELEMENT_CONTENT_SEQ) &&
+-    	        (content->c2->ocur != XML_ELEMENT_CONTENT_ONCE))
++    	    if ((content->c2 != NULL) &&
++                (content->c2->type == XML_ELEMENT_CONTENT_OR) ||
++    	        ((content->c2->type == XML_ELEMENT_CONTENT_SEQ) &&
++    	        (content->c2->ocur != XML_ELEMENT_CONTENT_ONCE))"
+Libjpeg,CVE-2018-14498,Plausible,https://github.com/libjpeg-turbo/libjpeg-turbo/issues/258,https://github.com/libjpeg-turbo/libjpeg-turbo/commit/cbe01e0c6757c918a220a63ce614fe77260a7a03,libjpeg-14498,"//define global variable to record buffer size/base
+-    malloc(size);
++    global_size_cp = size;
++    malloc(global_size_cp);
+
+// patch based on predefined global buffer size/base
++    if (t >= global_size_cp)
++         ERREXIT(cinfo);
+     *outptr++ = colormap[0][t]; /* can omit GETJSAMPLE() safely */"
+Libjpeg,CVE-2018-19664,Fail,https://github.com/libjpeg-turbo/libjpeg-turbo/issues/305,https://github.com/libjpeg-turbo/libjpeg-turbo/commit/1ecd9a,,---
+Libjpeg,CVE-2017-15232,Semantically equivalent,https://github.com/mozilla/mozjpeg/issues/268,https://github.com/libjpeg-turbo/libjpeg-turbo/commit/1ecd9a5,libjpeg-15232,"+    if (output_buf == NULL && num_rows) {
++        ERREXIT(0);
++    }"
+Libjpeg,CVE-2012-2806,Semantically equivalent,https://github.com/mozilla/mozjpeg/issues/268,https://github.com/libjpeg-turbo/libjpeg-turbo/commit/dd2b651,libjpeg-2806,"-  for (i = 0; i num_components; i++)
++  for (i = 0; i cur_comp_info[i] = NULL;
+   for (i = 0; i comp_info; ci num_components;
++    for (ci = 0, compptr = cinfo->comp_info; ci num_components && ci"
+Coreutils,Bugzilla 26545,Syntactic equivalent,https://debbugs.gnu.org/cgi/bugreport.cgi?bug=26545,https://github.com/coreutils/coreutils/commit/f4570a9e,coreutils-26545,-    for (i = 3; i
+Coreutils,GNUBug 25003,Syntactic equivalent,https://debbugs.gnu.org/cgi/bugreport.cgi?bug=25003,https://github.com/coreutils/coreutils/commit/4954f79,coreutils-25003,"end = (k == n) ? file_size : k * (file_size / n);
+-    if (initial_read != SIZE_MAX || start"
+Coreutils,GNUBug 25023,Fail,https://debbugs.gnu.org/cgi/bugreport.cgi?bug=25023,https://github.com/coreutils/coreutils/commit/d91aee,,---
+Coreutils,Bugzilla 19784,Fail,https://debbugs.gnu.org/cgi/bugreport.cgi?bug=19784,https://github.com/coreutils/coreutils/commit/1d0f1b7,,---
+Jasper,CVE-2016-8691,Semantically equivalent,https://blogs.gentoo.org/ago/2016/10/16/jasper-two-divide-by-zero-in-jpc_dec_process_siz-jpc_dec-c/,https://github.com/mdadams/jasper/commit/d8c2604cd438c41ec72aff52c16ebd8183068020,jasper-8691,"+   if(cmpt->hstep)
++        return 0;
+     cmpt->width = JPC_CEILDIV(dec->xend, cmpt->hstep) -
+		  JPC_CEILDIV(dec->xstart, cmpt->hstep);"
+Jasper,CVE-2016-9387,Plausible,https://blogs.gentoo.org/ago/2016/11/16/jasper-multiple-assertion-failure/,https://github.com/mdadams/jasper/commit/d91198abd00fc435a397fe6bad906a4c1748e9cf,jasper-9387,"+    if(dec->yend tileyoff)
++        return -1;
+     dec->numvtiles = JPC_CEILDIV(dec->yend - dec->tileyoff, dec->tileheight);
+     dec->numtiles = dec->numhtiles * dec->numvtiles;"
+FFmpeg,CVE-2017-9992,Semantic equivalent,https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=1345,https://github.com/FFmpeg/FFmpeg/commit/f52fbf4f3ed02a7d872d8a102006f29b4421f360,ffmpeg-9995,"//define global variable to record buffer size/base
+-    frame = malloc(size);
++    global_size_frame = size;
++    frame = malloc(global_size_frame);
++    global_base_frame = frame;
+
+// patch based on predefined global buffer size/base 
+-    if (frame_end - frame"
+FFmpeg,Bugzilla-1404,Semantic equivalent,https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=1404,https://github.com/FFmpeg/FFmpeg/commit/279420b5a63b3f254e4932a4afb91759fb50186a,,"h->sym_factor = h->dist[0] * h->scale_den[1];
++    if (h->sym_factor > 32768) {
++        return AVERROR_INVALIDDATA;"
+,,,,,,

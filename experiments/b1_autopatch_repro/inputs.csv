@@ -1,0 +1,24 @@
+# Inputs the AutoPatch authors typed into instrument.sh / analysis.sh. The artifact does not
+# record them; they were recovered by recover_inputs.py (results/b1/recovered_inputs.json).
+# Rule: sp_lines = the official check in the reduced source, from its first line to the closing
+# brace, chosen from the set of inputs that reproduce the shipped hotpatch exactly
+# (method: manual pick from automated match set). 10021 and 10063 have no exact match;
+# their rows are the same rule applied to the source.
+# *_shipped = line numbers in the source the shipped IR was compiled from (patchedFunc.ll);
+# *_current = line numbers in the patchedFunc.c that ships today (6 files drifted, see log).
+# fp_* = instrument.sh inputs ("Is it patched? true", lines, "function patch name").
+# type_offpatch: filter|replace, type_patch: drop|redirect|none (analysis.sh questions).
+case,shipped_hotpatch,cve_id,func,type_offpatch,type_patch,sp_lines_shipped,sp_lines_current,fp_lines_shipped,fp_lines_current,fp_newfunc
+CVE-2017-2784,Hotpatch_CVE_2784.ll,2784,mbedTLS,filter,redirect,9-9,9-9,,,
+CVE-2018-16524,Hotpatch_CVE_16524.ll,16524,prvCheckOptions,filter,drop,18-21,17-20,,,
+CVE-2018-16528_1,Hotpatch_CVE_16528_1.ll,16528_1,prvSetupConnection,filter,none,21-21,21-21,21,21,map_save_val
+CVE-2018-16528_2,Hotpatch_CVE_16528_2.ll,16528_2,prvSetupConnection,filter,redirect,18-22,18-22,18,18,map_get_val
+CVE-2018-16603,Hotpatch_CVE_16603.ll,16603,prvCheckOptions,filter,drop,22-24,21-23,,,
+CVE-2020-10021,Hotpatch_CVE_10021.ll,10021,infoTransfer,filter,drop,86-91,86-91,,,
+CVE-2020-10023,Hotpatch_CVE_10023.ll,10023,shell_spaces_trim,replace,drop,44-48,37-41,45,38,memmove
+CVE-2020-10024,Hotpatch_CVE_10024.ll,10024,do_syscall,filter,drop,13-15,13-15,,,
+CVE-2020-10028,Hotpatch_CVE_10028.ll,10028,z_vrfy_kscan_enable_callback,filter,drop,17-19,16-18,,,
+CVE-2020-10062,Hotpatch_CVE_10062.ll,10062,packet_length_decode,filter,drop,25-27,25-27,,,
+CVE-2020-10063,Hotpatch_CVE_10063.ll,10063,parse_Option,filter,drop,48-50,31-33,49,32,
+CVE-2020-17443,Hotpatch_CVE_17443.ll,17443,pico_icmp6_send_echoreply,filter,drop,15-17,15-17,,,
+CVE-2020-17445,Hotpatch_CVE_17445.ll,17445,pico_ipv6_process_destopt,filter,drop,24-26,24-26,,,

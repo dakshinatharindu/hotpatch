@@ -1,0 +1,37 @@
+{
+ "n_cases": 13,
+ "hotpatch_generated": 13,
+ "replay_exact_vs_shipped_ll": 11,
+ "replay_exact_vs_shipped_ll_or_bc": 12,
+ "replay_equal_after_O2": 13,
+ "source_exact_vs_shipped_bc": 11,
+ "source_equal_after_O2": 13,
+ "trigger_matches_paper_replay": 13,
+ "trigger_matches_paper_source": 13,
+ "traced_pass_output_identical": 26,
+ "ir_lines_equal_paper": 4,
+ "ir_lines_within_1_of_paper": 7,
+ "mem_stripped_equal_paper_direct": 11,
+ "mem_equal_paper_after_explained_cases": 13,
+ "hotpatches_with_text_relocations": 2,
+ "shipped_obj_equals_stripped_recompile": 10,
+ "analysis_ms": {
+  "paper_mean": 0.546,
+  "paper_max": 0.9,
+  "ours_replay_mean_of_means": 0.23,
+  "ours_replay_max_median": 0.3,
+  "ours_source_mean_of_means": 0.228
+ },
+ "instrumentation_ms": {
+  "paper_mean": 0.15,
+  "ours_mean_of_means": 0.06
+ },
+ "pc_evaluation_10021": {
+  "shipped_ok": true,
+  "regenerated_ok": true,
+  "same_output": true
+ },
+ "host_probe_as_expected": "2/3",
+ "timing_repeats": 30,
+ "host_cpu": "Intel(R) Core(TM) Ultra 7 265F"
+}

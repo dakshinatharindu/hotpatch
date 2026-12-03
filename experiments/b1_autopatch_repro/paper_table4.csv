@@ -1,0 +1,18 @@
+# AutoPatch (CCS'24) Table 4, transcribed from https://arxiv.org/html/2408.15372v1 (fetched 2026-12-02).
+# CVE-2018-16528 has two official patches; the paper reports "a + b", split here into _1 / _2.
+# Columns 3-5 of the paper (OS, vuln type, patch lines) come from RapidPatch per the paper.
+# Board-only columns (exec_us, and mem_b as measured on the board) are kept for reference.
+case,os,vuln_type,patch_lines,analysis_ms,ir_lines,trigger,exec_us,mem_b
+CVE-2020-10021,Zephyr OS,Out-of-Bounds Write,14,0.8,58,E,0.31,528
+CVE-2020-10023,Zephyr OS,Logical Bug,52,0.6,119,C,0.20,504
+CVE-2020-10024,Zephyr OS,Instruction Misuse,11,0.4,34,E,0.26,392
+CVE-2020-10028,Zephyr OS,Lack Sanity Checking,15,0.5,55,E,0.39,400
+CVE-2020-10062,Zephyr OS,Logical Bug,38,0.8,32,C,0.48,780
+CVE-2020-10063,Zephyr OS,Integer Overflow,12,0.5,28,I,0.36,400
+CVE-2018-16524,FreeRTOS,Lack Validation,59,0.6,72,E,0.37,548
+CVE-2018-16528_1,FreeRTOS,State Confusion,6,0.4,48,E,0.36,468
+CVE-2018-16528_2,FreeRTOS,State Confusion,12,0.4,46,E,0.41,476
+CVE-2018-16603,FreeRTOS,Out-of-Bounds Read,14,0.5,49,E,0.41,516
+CVE-2017-2784,mbedTLS,Invalid Free,5,0.3,33,E,0.26,380
+CVE-2020-17443,AMNESIA33,Lack Packet Checks,13,0.4,49,E,0.31,476
+CVE-2020-17445,AMNESIA33,Lack Option Checks,25,0.9,69,C,0.41,560

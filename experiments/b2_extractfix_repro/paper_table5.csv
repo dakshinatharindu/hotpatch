@@ -1,0 +1,37 @@
+# ExtractFix (TOSEM 2021, "Beyond Tests") Table 5: results on the authors' 30-CVE benchmark.
+# Transcribed from the author copy https://www.comp.nus.edu.sg/~gregory/papers/tosem2021.pdf
+# (pdftotext, 2026-12-02). cfc/patched: Y/N. fl: L-n = correct fix location is the n-th
+# candidate, F = not found, - = not reached. site = raw-data folder name on extractfix.github.io
+# (empty = none published). Paper totals: CFC 24, patched 24, correct 16, distance 4.0 avg,
+# time 9.3 min avg. Setup: Xeon E5-2660 2.0 GHz, Ubuntu 16.04, 30 min KLEE + 30 min synthesis.
+subject,id,type,sanitizer,template,cfc,fl,patched,correct,distance,time_min,site
+Libtiff,CVE-2016-5321,BO,Lowfat,T2,Y,L-1,Y,Syn Equiv.,2,1.68,libtiff-5321
+Libtiff,CVE-2014-8128,BO,Lowfat,T2,Y,L-1,Y,Sem Equiv.,5,2.40,libtiff-8128
+Libtiff,CVE-2016-5314,BO,Lowfat,T2,N,-,N,-,,,
+Libtiff,Bugzilla 2633,BO,Lowfat,T2,Y,L-5,Y,Plausible,12,4.03,libtiff-2633
+Libtiff,CVE-2016-10094,BO,Lowfat,T2,Y,L-2,Y,Plausible,2,1.87,libtiff-10094
+Libtiff,CVE-2016-3186,AA,APISan,T4,Y,L-1,Y,Syn Equiv.,2,32,libtiff-3186
+Libtiff,CVE-2017-7601,IO,UBSan,T3,Y,L-1,Y,Plausible,3,2.38,libtiff-7601
+Libtiff,CVE-2016-9273,BO,Lowfat,T2,N,-,N,-,,,
+Libtiff,CVE-2016-3623,DZ,UBSan,T6,Y,L-1,Y,Sem Equiv.,2,2.05,libtiff-3623
+Libtiff,CVE-2017-7595,DZ,UBSan,T6,Y,L-1,Y,Sem Equiv.,2,2.20,libtiff-7595
+Libtiff,Bugzilla 2611,DZ,UBSan,T6,Y,L-1,Y,Sem Equiv.,1,2.13,libtiff-2611
+Binutils,CVE-2018-10372,BO,Lowfat,T2,Y,F,Y,Plausible,2,16.57,binutils-10372
+Binutils,CVE-2017-15025,DZ,UBSan,T6,Y,L-1,Y,Sem Equiv.,2,36.00,binutils-15025
+Libxml2,CVE-2016-1834,IO,UBSan,T3,Y,F,Y,Plausible,12,5.97,libxml2-1834
+Libxml2,CVE-2016-1839,BU,Lowfat,T2,N,-,N,-,,,
+Libxml2,CVE-2016-1838,BO,Lowfat,T2,Y,L-1,Y,Plausible,3,4.12,libxml2-1838
+Libxml2,CVE-2012-5134,BU,Lowfat,T2,Y,L-1,Y,Syn Equiv.,2,40.83,libxml2-5134
+Libxml2,CVE-2017-5969,ND,UBSan,T5,Y,L-1,Y,Syn Equiv.,2,4.30,libxml2-5969
+Libjpeg,CVE-2018-14498,BO,Lowfat,T2,Y,L-10,Y,Plausible,3,1.22,libjpeg-14498
+Libjpeg,CVE-2018-19664,BO,Lowfat,T2,N,-,N,-,,,
+Libjpeg,CVE-2017-15232,ND,UBSan,T5,Y,L-1,Y,Sem Equiv.,2,1.37,libjpeg-15232
+Libjpeg,CVE-2012-2806,BO,Lowfat,T2,Y,L-3,Y,Sem Equiv.,10,33.26,libjpeg-2806
+FFmpeg,CVE-2017-9992,BO,Lowfat,T2,Y,L-4,Y,Sem Equiv.,7,9.27,ffmpeg-9995
+FFmpeg,Bugzilla-1404,IO,UBSan,T3,Y,L-1,Y,Sem Equiv.,3,7.20,
+Jasper,CVE-2016-8691,DZ,UBSan,T6,Y,L-1,Y,Sem Equiv.,5,1.08,jasper-8691
+Jasper,CVE-2016-9387,IO,UBSan,T3,Y,F,Y,Plausible,5,1.05,jasper-9387
+Coreutil,Bugzilla-26545,AA,APISan,T4,Y,L-3,Y,Syn Equiv.,4,6.03,coreutils-26545
+Coreutil,Bugzilla-25003,AA,APISan,T4,Y,L-1,Y,Syn Equiv.,2,4.30,coreutils-25003
+Coreutil,GNUBug-25023,BO,Lowfat,T2,N,-,N,-,,,
+Coreutil,GNUBug-19784,BO,Lowfat,T2,N,-,N,-,,,

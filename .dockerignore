@@ -1,0 +1,3 @@
+# The image only needs requirements.txt from the repo; everything else is mounted at runtime.
+*
+!requirements.txt

@@ -1,0 +1,1375 @@
+[
+ {
+  "case": "CVE-2017-2784",
+  "func": "mbedTLS",
+  "type_offpatch": "filter",
+  "type_patch": "redirect",
+  "paper": {
+   "case": "CVE-2017-2784",
+   "os": "mbedTLS",
+   "vuln_type": "Invalid Free",
+   "patch_lines": "5",
+   "analysis_ms": "0.3",
+   "ir_lines": "33",
+   "trigger": "E",
+   "exec_us": "0.26",
+   "mem_b": "380"
+  },
+  "shipped": {
+   "ir_lines": 33,
+   "ll_parses": true,
+   "ll_equals_bc": true,
+   "obj_file_bytes": 380,
+   "recompiled": {
+    "unstripped_bytes": 696,
+    "stripped_bytes": 380,
+    "text_bytes": 8,
+    "text_relocs": 0
+   },
+   "recompiled_stripped_identical": true
+  },
+  "replay": {
+   "mode": "replay",
+   "lines": [
+    9
+   ],
+   "exact": true,
+   "exact_ignoring_lines": true,
+   "exact_vs_shipped_bc": true,
+   "equal_after_O2": true,
+   "ir_lines": 33,
+   "analysis_time": {
+    "median_ms": 0.2,
+    "mean_ms": 0.2,
+    "min_ms": 0.2,
+    "max_ms": 0.2,
+    "n": 30
+   },
+   "trigger": {
+    "path": "adjacent",
+    "kind": "E",
+    "line": "-1",
+    "block": "entry",
+    "traced_output_identical": true
+   },
+   "obj": {
+    "unstripped_bytes": 696,
+    "stripped_bytes": 380,
+    "text_bytes": 8,
+    "text_relocs": 0
+   }
+  },
+  "source": {
+   "mode": "source",
+   "lines": [
+    9
+   ],
+   "exact": true,
+   "exact_ignoring_lines": true,
+   "exact_vs_shipped_bc": true,
+   "equal_after_O2": true,
+   "ir_lines": 33,
+   "analysis_time": {
+    "median_ms": 0.2,
+    "mean_ms": 0.2,
+    "min_ms": 0.2,
+    "max_ms": 0.2,
+    "n": 30
+   },
+   "trigger": {
+    "path": "adjacent",
+    "kind": "E",
+    "line": "-1",
+    "block": "entry",
+    "traced_output_identical": true
+   },
+   "obj": {
+    "unstripped_bytes": 696,
+    "stripped_bytes": 380,
+    "text_bytes": 8,
+    "text_relocs": 0
+   },
+   "trampolines": 1,
+   "instrumentation_time": {
+    "median_ms": 0.0,
+    "mean_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 0.0,
+    "n": 30
+   },
+   "shipped_inst_trampolines": 1
+  }
+ },
+ {
+  "case": "CVE-2018-16524",
+  "func": "prvCheckOptions",
+  "type_offpatch": "filter",
+  "type_patch": "drop",
+  "paper": {
+   "case": "CVE-2018-16524",
+   "os": "FreeRTOS",
+   "vuln_type": "Lack Validation",
+   "patch_lines": "59",
+   "analysis_ms": "0.6",
+   "ir_lines": "72",
+   "trigger": "E",
+   "exec_us": "0.37",
+   "mem_b": "548"
+  },
+  "shipped": {
+   "ir_lines": 78,
+   "ll_parses": true,
+   "ll_equals_bc": true,
+   "obj_file_bytes": 888,
+   "recompiled": {
+    "unstripped_bytes": 888,
+    "stripped_bytes": 548,
+    "text_bytes": 38,
+    "text_relocs": 0
+   },
+   "recompiled_stripped_identical": false
+  },
+  "replay": {
+   "mode": "replay",
+   "lines": [
+    18,
+    19,
+    20,
+    21
+   ],
+   "exact": true,
+   "exact_ignoring_lines": true,
+   "exact_vs_shipped_bc": true,
+   "equal_after_O2": true,
+   "ir_lines": 78,
+   "analysis_time": {
+    "median_ms": 0.3,
+    "mean_ms": 0.3,
+    "min_ms": 0.3,
+    "max_ms": 0.3,
+    "n": 30
+   },
+   "trigger": {
+    "path": "postdom",
+    "kind": "E",
+    "line": "-1",
+    "block": "entry",
+    "traced_output_identical": true
+   },
+   "obj": {
+    "unstripped_bytes": 888,
+    "stripped_bytes": 548,
+    "text_bytes": 38,
+    "text_relocs": 0
+   }
+  },
+  "source": {
+   "mode": "source",
+   "lines": [
+    17,
+    18,
+    19,
+    20
+   ],
+   "exact": false,
+   "exact_ignoring_lines": true,
+   "exact_vs_shipped_bc": true,
+   "equal_after_O2": true,
+   "ir_lines": 78,
+   "analysis_time": {
+    "median_ms": 0.3,
+    "mean_ms": 0.3,
+    "min_ms": 0.3,
+    "max_ms": 0.3,
+    "n": 30
+   },
+   "trigger": {
+    "path": "postdom",
+    "kind": "E",
+    "line": "-1",
+    "block": "entry",
+    "traced_output_identical": true
+   },
+   "obj": {
+    "unstripped_bytes": 888,
+    "stripped_bytes": 548,
+    "text_bytes": 38,
+    "text_relocs": 0
+   },
+   "trampolines": 1,
+   "instrumentation_time": {
+    "median_ms": 0.1,
+    "mean_ms": 0.053,
+    "min_ms": 0.0,
+    "max_ms": 0.1,
+    "n": 30
+   },
+   "shipped_inst_trampolines": 1
+  }
+ },
+ {
+  "case": "CVE-2018-16528_1",
+  "func": "prvSetupConnection",
+  "type_offpatch": "filter",
+  "type_patch": "none",
+  "paper": {
+   "case": "CVE-2018-16528_1",
+   "os": "FreeRTOS",
+   "vuln_type": "State Confusion",
+   "patch_lines": "6",
+   "analysis_ms": "0.4",
+   "ir_lines": "48",
+   "trigger": "E",
+   "exec_us": "0.36",
+   "mem_b": "468"
+  },
+  "shipped": {
+   "ir_lines": 47,
+   "ll_parses": true,
+   "ll_equals_bc": true,
+   "obj_file_bytes": 468,
+   "recompiled": {
+    "unstripped_bytes": 924,
+    "stripped_bytes": 468,
+    "text_bytes": 40,
+    "text_relocs": 4
+   },
+   "recompiled_stripped_identical": true
+  },
+  "replay": {
+   "mode": "replay",
+   "lines": [
+    21
+   ],
+   "exact": true,
+   "exact_ignoring_lines": true,
+   "exact_vs_shipped_bc": true,
+   "equal_after_O2": true,
+   "ir_lines": 47,
+   "analysis_time": {
+    "median_ms": 0.2,
+    "mean_ms": 0.213,
+    "min_ms": 0.2,
+    "max_ms": 0.3,
+    "n": 30
+   },
+   "trigger": {
+    "path": "adjacent",
+    "kind": "E",
+    "line": "-1",
+    "block": "entry",
+    "traced_output_identical": true
+   },
+   "obj": {
+    "unstripped_bytes": 924,
+    "stripped_bytes": 468,
+    "text_bytes": 40,
+    "text_relocs": 4
+   }
+  },
+  "source": {
+   "mode": "source",
+   "lines": [
+    21
+   ],
+   "exact": true,
+   "exact_ignoring_lines": true,
+   "exact_vs_shipped_bc": true,
+   "equal_after_O2": true,
+   "ir_lines": 47,
+   "analysis_time": {
+    "median_ms": 0.2,
+    "mean_ms": 0.207,
+    "min_ms": 0.2,
+    "max_ms": 0.3,
+    "n": 30
+   },
+   "trigger": {
+    "path": "adjacent",
+    "kind": "E",
+    "line": "-1",
+    "block": "entry",
+    "traced_output_identical": true
+   },
+   "obj": {
+    "unstripped_bytes": 924,
+    "stripped_bytes": 468,
+    "text_bytes": 40,
+    "text_relocs": 4
+   },
+   "trampolines": 1,
+   "instrumentation_time": {
+    "median_ms": 0.0,
+    "mean_ms": 0.0,
+    "min_ms": 0.0,
+    "max_ms": 0.0,
+    "n": 30
+   },
+   "shipped_inst_trampolines": 1
+  }
+ },
+ {
+  "case": "CVE-2018-16528_2",
+  "func": "prvSetupConnection",
+  "type_offpatch": "filter",
+  "type_patch": "redirect",
+  "paper": {
+   "case": "CVE-2018-16528_2",
+   "os": "FreeRTOS",
+   "vuln_type": "State Confusion",
+   "patch_lines": "12",
+   "analysis_ms": "0.4",
+   "ir_lines": "46",
+   "trigger": "E",
+   "exec_us": "0.41",
+   "mem_b": "476"
+  },
+  "shipped": {
+   "ir_lines": 46,
+   "ll_parses": true,
+   "ll_equals_bc": true,
+   "obj_file_bytes": 476,
+   "recompiled": {
+    "unstripped_bytes": 928,
+    "stripped_bytes": 476,
+    "text_bytes": 46,
+    "text_relocs": 4
+   },
+   "recompiled_stripped_identical": true
+  },
+  "replay": {
+   "mode": "replay",
+   "lines": [
+    18,
+    19,
+    20,
+    21,
+    22
+   ],
+   "exact": true,
+   "exact_ignoring_lines": true,
+   "exact_vs_shipped_bc": true,
+   "equal_after_O2": true,
+   "ir_lines": 46,
+   "analysis_time": {
+    "median_ms": 0.2,
+    "mean_ms": 0.207,
+    "min_ms": 0.2,
+    "max_ms": 0.3,
+    "n": 30
+   },
+   "trigger": {
+    "path": "adjacent",
+    "kind": "E",
+    "line": "-1",
+    "block": "entry",
+    "traced_output_identical": true
+   },
+   "obj": {
+    "unstripped_bytes": 928,
+    "stripped_bytes": 476,
+    "text_bytes": 46,
+    "text_relocs": 4
+   }
+  },
+  "source": {
+   "mode": "source",
+   "lines": [
+    18,
+    19,
+    20,
+    21,
+    22
+   ],
+   "exact": true,
+   "exact_ignoring_lines": true,
+   "exact_vs_shipped_bc": true,
+   "equal_after_O2": true,
+   "ir_lines": 46,
+   "analysis_time": {
+    "median_ms": 0.2,
+    "mean_ms": 0.207,
+    "min_ms": 0.2,
+    "max_ms": 0.3,
+    "n": 30
+   },
+   "trigger": {
+    "path": "adjacent",
+    "kind": "E",
+    "line": "-1",
+    "block": "entry",
+    "traced_output_identical": true
+   },
+   "obj": {
+    "unstripped_bytes": 928,
+    "stripped_bytes": 476,
+    "text_bytes": 46,
+    "text_relocs": 4
+   },
+   "trampolines": 1,
+   "instrumentation_time": {
+    "median_ms": 0.0,
+    "mean_ms": 0.023,
+    "min_ms": 0.0,
+    "max_ms": 0.1,
+    "n": 30
+   },
+   "shipped_inst_trampolines": 1
+  }
+ },
+ {
+  "case": "CVE-2018-16603",
+  "func": "prvCheckOptions",
+  "type_offpatch": "filter",
+  "type_patch": "drop",
+  "paper": {
+   "case": "CVE-2018-16603",
+   "os": "FreeRTOS",
+   "vuln_type": "Out-of-Bounds Read",
+   "patch_lines": "14",
+   "analysis_ms": "0.5",
+   "ir_lines": "49",
+   "trigger": "E",
+   "exec_us": "0.41",
+   "mem_b": "516"
+  },
+  "shipped": {
+   "ir_lines": 53,
+   "ll_parses": true,
+   "ll_equals_bc": true,
+   "obj_file_bytes": 516,
+   "recompiled": {
+    "unstripped_bytes": 860,
+    "stripped_bytes": 516,
+    "text_bytes": 40,
+    "text_relocs": 0
+   },
+   "recompiled_stripped_identical": true
+  },
+  "replay": {
+   "mode": "replay",
+   "lines": [
+    22,
+    23,
+    24
+   ],
+   "exact": true,
+   "exact_ignoring_lines": true,
+   "exact_vs_shipped_bc": true,
+   "equal_after_O2": true,
+   "ir_lines": 53,
+   "analysis_time": {
+    "median_ms": 0.2,
+    "mean_ms": 0.217,
+    "min_ms": 0.2,
+    "max_ms": 0.3,
+    "n": 30
+   },
+   "trigger": {
+    "path": "postdom",
+    "kind": "E",
+    "line": "-1",
+    "block": "entry",
+    "traced_output_identical": true
+   },
+   "obj": {
+    "unstripped_bytes": 860,
+    "stripped_bytes": 516,
+    "text_bytes": 40,
+    "text_relocs": 0
+   }
+  },
+  "source": {
+   "mode": "source",
+   "lines": [
+    21,
+    22,
+    23
+   ],
+   "exact": false,
+   "exact_ignoring_lines": true,
+   "exact_vs_shipped_bc": true,
+   "equal_after_O2": true,
+   "ir_lines": 53,
+   "analysis_time": {
+    "median_ms": 0.2,
+    "mean_ms": 0.2,
+    "min_ms": 0.2,
+    "max_ms": 0.2,
+    "n": 30
+   },
+   "trigger": {
+    "path": "postdom",
+    "kind": "E",
+    "line": "-1",
+    "block": "entry",
+    "traced_output_identical": true
+   },
+   "obj": {
+    "unstripped_bytes": 860,
+    "stripped_bytes": 516,
+    "text_bytes": 40,
+    "text_relocs": 0
+   },
+   "trampolines": 1,
+   "instrumentation_time": {
+    "median_ms": 0.0,
+    "mean_ms": 0.04,
+    "min_ms": 0.0,
+    "max_ms": 0.1,
+    "n": 30
+   },
+   "shipped_inst_trampolines": 1
+  }
+ },
+ {
+  "case": "CVE-2020-10021",
+  "func": "infoTransfer",
+  "type_offpatch": "filter",
+  "type_patch": "drop",
+  "paper": {
+   "case": "CVE-2020-10021",
+   "os": "Zephyr OS",
+   "vuln_type": "Out-of-Bounds Write",
+   "patch_lines": "14",
+   "analysis_ms": "0.8",
+   "ir_lines": "58",
+   "trigger": "E",
+   "exec_us": "0.31",
+   "mem_b": "528"
+  },
+  "shipped": {
+   "ir_lines": 36,
+   "ll_parses": false,
+   "ll_equals_bc": false,
+   "obj_file_bytes": 960,
+   "recompiled": {
+    "unstripped_bytes": 960,
+    "stripped_bytes": 528,
+    "text_bytes": 24,
+    "text_relocs": 0
+   },
+   "recompiled_stripped_identical": false
+  },
+  "replay": {
+   "mode": "replay",
+   "lines": [
+    86,
+    87,
+    88,
+    89,
+    90,
+    91
+   ],
+   "exact": false,
+   "exact_ignoring_lines": false,
+   "exact_vs_shipped_bc": true,
+   "equal_after_O2": true,
+   "ir_lines": 37,
+   "analysis_time": {
+    "median_ms": 0.25,
+    "mean_ms": 0.25,
+    "min_ms": 0.2,
+    "max_ms": 0.3,
+    "n": 30
+   },
+   "trigger": {
+    "path": "postdom",
+    "kind": "E",
+    "line": "-1",
+    "block": "entry",
+    "traced_output_identical": true
+   },
+   "obj": {
+    "unstripped_bytes": 1024,
+    "stripped_bytes": 532,
+    "text_bytes": 24,
+    "text_relocs": 0
+   }
+  },
+  "source": {
+   "mode": "source",
+   "lines": [
+    86,
+    87,
+    88,
+    89,
+    90,
+    91
+   ],
+   "exact": false,
+   "exact_ignoring_lines": false,
+   "exact_vs_shipped_bc": true,
+   "equal_after_O2": true,
+   "ir_lines": 37,
+   "analysis_time": {
+    "median_ms": 0.2,
+    "mean_ms": 0.247,
+    "min_ms": 0.2,
+    "max_ms": 0.3,
+    "n": 30
+   },
+   "trigger": {
+    "path": "postdom",
+    "kind": "E",
+    "line": "-1",
+    "block": "entry",
+    "traced_output_identical": true
+   },
+   "obj": {
+    "unstripped_bytes": 1024,
+    "stripped_bytes": 532,
+    "text_bytes": 24,
+    "text_relocs": 0
+   },
+   "trampolines": 6,
+   "instrumentation_time": {
+    "median_ms": 0.1,
+    "mean_ms": 0.1,
+    "min_ms": 0.1,
+    "max_ms": 0.1,
+    "n": 30
+   },
+   "shipped_inst_trampolines": 6
+  }
+ },
+ {
+  "case": "CVE-2020-10023",
+  "func": "shell_spaces_trim",
+  "type_offpatch": "replace",
+  "type_patch": "drop",
+  "paper": {
+   "case": "CVE-2020-10023",
+   "os": "Zephyr OS",
+   "vuln_type": "Logical Bug",
+   "patch_lines": "52",
+   "analysis_ms": "0.6",
+   "ir_lines": "119",
+   "trigger": "C",
+   "exec_us": "0.20",
+   "mem_b": "504"
+  },
+  "shipped": {
+   "ir_lines": 95,
+   "ll_parses": true,
+   "ll_equals_bc": true,
+   "obj_file_bytes": 504,
+   "recompiled": {
+    "unstripped_bytes": 852,
+    "stripped_bytes": 504,
+    "text_bytes": 122,
+    "text_relocs": 0
+   },
+   "recompiled_stripped_identical": true
+  },
+  "replay": {
+   "mode": "replay",
+   "lines": [
+    44,
+    45,
+    46,
+    47,
+    48
+   ],
+   "exact": true,
+   "exact_ignoring_lines": true,
+   "exact_vs_shipped_bc": true,
+   "equal_after_O2": true,
+   "ir_lines": 95,
+   "analysis_time": {
+    "median_ms": 0.3,
+    "mean_ms": 0.3,
+    "min_ms": 0.3,
+    "max_ms": 0.3,
+    "n": 30
+   },
+   "trigger": {
+    "path": "loop-nested",
+    "kind": "C",
+    "line": "39",
+    "block": "for.cond6",
+    "traced_output_identical": true
+   },
+   "obj": {
+    "unstripped_bytes": 852,
+    "stripped_bytes": 504,
+    "text_bytes": 122,
+    "text_relocs": 0
+   }
+  },
+  "source": {
+   "mode": "source",
+   "lines": [
+    37,
+    38,
+    39,
+    40,
+    41
+   ],
+   "exact": false,
+   "exact_ignoring_lines": true,
+   "exact_vs_shipped_bc": true,
+   "equal_after_O2": true,
+   "ir_lines": 95,
+   "analysis_time": {
+    "median_ms": 0.3,
+    "mean_ms": 0.3,
+    "min_ms": 0.3,
+    "max_ms": 0.3,
+    "n": 30
+   },
+   "trigger": {
+    "path": "loop-nested",
+    "kind": "C",
+    "line": "32",
+    "block": "for.cond6",
+    "traced_output_identical": true
+   },
+   "obj": {
+    "unstripped_bytes": 852,
+    "stripped_bytes": 504,
+    "text_bytes": 122,
+    "text_relocs": 0
+   },
+   "trampolines": 6,
+   "instrumentation_time": {
+    "median_ms": 0.2,
+    "mean_ms": 0.2,
+    "min_ms": 0.2,
+    "max_ms": 0.2,
+    "n": 30
+   },
+   "shipped_inst_trampolines": 6
+  }
+ },
+ {
+  "case": "CVE-2020-10024",
+  "func": "do_syscall",
+  "type_offpatch": "filter",
+  "type_patch": "drop",
+  "paper": {
+   "case": "CVE-2020-10024",
+   "os": "Zephyr OS",
+   "vuln_type": "Instruction Misuse",
+   "patch_lines": "11",
+   "analysis_ms": "0.4",
+   "ir_lines": "34",
+   "trigger": "E",
+   "exec_us": "0.26",
+   "mem_b": "392"
+  },
+  "shipped": {
+   "ir_lines": 35,
+   "ll_parses": true,
+   "ll_equals_bc": true,
+   "obj_file_bytes": 392,
+   "recompiled": {
+    "unstripped_bytes": 708,
+    "stripped_bytes": 392,
+    "text_bytes": 18,
+    "text_relocs": 0
+   },
+   "recompiled_stripped_identical": true
+  },
+  "replay": {
+   "mode": "replay",
+   "lines": [
+    13,
+    14,
+    15
+   ],
+   "exact": true,
+   "exact_ignoring_lines": true,
+   "exact_vs_shipped_bc": true,
+   "equal_after_O2": true,
+   "ir_lines": 35,
+   "analysis_time": {
+    "median_ms": 0.2,
+    "mean_ms": 0.2,
+    "min_ms": 0.2,
+    "max_ms": 0.2,
+    "n": 30
+   },
+   "trigger": {
+    "path": "postdom",
+    "kind": "E",
+    "line": "-1",
+    "block": "entry",
+    "traced_output_identical": true
+   },
+   "obj": {
+    "unstripped_bytes": 708,
+    "stripped_bytes": 392,
+    "text_bytes": 18,
+    "text_relocs": 0
+   }
+  },
+  "source": {
+   "mode": "source",
+   "lines": [
+    13,
+    14,
+    15
+   ],
+   "exact": true,
+   "exact_ignoring_lines": true,
+   "exact_vs_shipped_bc": true,
+   "equal_after_O2": true,
+   "ir_lines": 35,
+   "analysis_time": {
+    "median_ms": 0.2,
+    "mean_ms": 0.2,
+    "min_ms": 0.2,
+    "max_ms": 0.2,
+    "n": 30
+   },
+   "trigger": {
+    "path": "postdom",
+    "kind": "E",
+    "line": "-1",
+    "block": "entry",
+    "traced_output_identical": true
+   },
+   "obj": {
+    "unstripped_bytes": 708,
+    "stripped_bytes": 392,
+    "text_bytes": 18,
+    "text_relocs": 0
+   },
+   "trampolines": 1,
+   "instrumentation_time": {
+    "median_ms": 0.0,
+    "mean_ms": 0.013,
+    "min_ms": 0.0,
+    "max_ms": 0.1,
+    "n": 30
+   },
+   "shipped_inst_trampolines": 1
+  }
+ },
+ {
+  "case": "CVE-2020-10028",
+  "func": "z_vrfy_kscan_enable_callback",
+  "type_offpatch": "filter",
+  "type_patch": "drop",
+  "paper": {
+   "case": "CVE-2020-10028",
+   "os": "Zephyr OS",
+   "vuln_type": "Lack Sanity Checking",
+   "patch_lines": "15",
+   "analysis_ms": "0.5",
+   "ir_lines": "55",
+   "trigger": "E",
+   "exec_us": "0.39",
+   "mem_b": "400"
+  },
+  "shipped": {
+   "ir_lines": 56,
+   "ll_parses": true,
+   "ll_equals_bc": true,
+   "obj_file_bytes": 400,
+   "recompiled": {
+    "unstripped_bytes": 716,
+    "stripped_bytes": 400,
+    "text_bytes": 26,
+    "text_relocs": 0
+   },
+   "recompiled_stripped_identical": true
+  },
+  "replay": {
+   "mode": "replay",
+   "lines": [
+    17,
+    18,
+    19
+   ],
+   "exact": true,
+   "exact_ignoring_lines": true,
+   "exact_vs_shipped_bc": true,
+   "equal_after_O2": true,
+   "ir_lines": 56,
+   "analysis_time": {
+    "median_ms": 0.2,
+    "mean_ms": 0.203,
+    "min_ms": 0.2,
+    "max_ms": 0.3,
+    "n": 30
+   },
+   "trigger": {
+    "path": "postdom",
+    "kind": "E",
+    "line": "-1",
+    "block": "entry",
+    "traced_output_identical": true
+   },
+   "obj": {
+    "unstripped_bytes": 716,
+    "stripped_bytes": 400,
+    "text_bytes": 26,
+    "text_relocs": 0
+   }
+  },
+  "source": {
+   "mode": "source",
+   "lines": [
+    16,
+    17,
+    18
+   ],
+   "exact": false,
+   "exact_ignoring_lines": false,
+   "exact_vs_shipped_bc": false,
+   "equal_after_O2": true,
+   "ir_lines": 58,
+   "analysis_time": {
+    "median_ms": 0.2,
+    "mean_ms": 0.203,
+    "min_ms": 0.2,
+    "max_ms": 0.3,
+    "n": 30
+   },
+   "trigger": {
+    "path": "postdom",
+    "kind": "E",
+    "line": "-1",
+    "block": "entry",
+    "traced_output_identical": true
+   },
+   "obj": {
+    "unstripped_bytes": 828,
+    "stripped_bytes": 484,
+    "text_bytes": 26,
+    "text_relocs": 0
+   },
+   "trampolines": 1,
+   "instrumentation_time": {
+    "median_ms": 0.0,
+    "mean_ms": 0.033,
+    "min_ms": 0.0,
+    "max_ms": 0.1,
+    "n": 30
+   },
+   "shipped_inst_trampolines": 1
+  }
+ },
+ {
+  "case": "CVE-2020-10062",
+  "func": "packet_length_decode",
+  "type_offpatch": "filter",
+  "type_patch": "drop",
+  "paper": {
+   "case": "CVE-2020-10062",
+   "os": "Zephyr OS",
+   "vuln_type": "Logical Bug",
+   "patch_lines": "38",
+   "analysis_ms": "0.8",
+   "ir_lines": "32",
+   "trigger": "C",
+   "exec_us": "0.48",
+   "mem_b": "780"
+  },
+  "shipped": {
+   "ir_lines": 34,
+   "ll_parses": true,
+   "ll_equals_bc": true,
+   "obj_file_bytes": 708,
+   "recompiled": {
+    "unstripped_bytes": 708,
+    "stripped_bytes": 392,
+    "text_bytes": 18,
+    "text_relocs": 0
+   },
+   "recompiled_stripped_identical": false
+  },
+  "replay": {
+   "mode": "replay",
+   "lines": [
+    25,
+    26,
+    27
+   ],
+   "exact": true,
+   "exact_ignoring_lines": true,
+   "exact_vs_shipped_bc": true,
+   "equal_after_O2": true,
+   "ir_lines": 34,
+   "analysis_time": {
+    "median_ms": 0.2,
+    "mean_ms": 0.2,
+    "min_ms": 0.2,
+    "max_ms": 0.2,
+    "n": 30
+   },
+   "trigger": {
+    "path": "adjacent",
+    "kind": "C",
+    "line": "25",
+    "block": "do.body",
+    "traced_output_identical": true
+   },
+   "obj": {
+    "unstripped_bytes": 708,
+    "stripped_bytes": 392,
+    "text_bytes": 18,
+    "text_relocs": 0
+   }
+  },
+  "source": {
+   "mode": "source",
+   "lines": [
+    25,
+    26,
+    27
+   ],
+   "exact": true,
+   "exact_ignoring_lines": true,
+   "exact_vs_shipped_bc": true,
+   "equal_after_O2": true,
+   "ir_lines": 34,
+   "analysis_time": {
+    "median_ms": 0.2,
+    "mean_ms": 0.203,
+    "min_ms": 0.2,
+    "max_ms": 0.3,
+    "n": 30
+   },
+   "trigger": {
+    "path": "adjacent",
+    "kind": "C",
+    "line": "25",
+    "block": "do.body",
+    "traced_output_identical": true
+   },
+   "obj": {
+    "unstripped_bytes": 708,
+    "stripped_bytes": 392,
+    "text_bytes": 18,
+    "text_relocs": 0
+   },
+   "trampolines": 4,
+   "instrumentation_time": {
+    "median_ms": 0.1,
+    "mean_ms": 0.1,
+    "min_ms": 0.1,
+    "max_ms": 0.1,
+    "n": 30
+   },
+   "shipped_inst_trampolines": 4
+  }
+ },
+ {
+  "case": "CVE-2020-10063",
+  "func": "parse_Option",
+  "type_offpatch": "filter",
+  "type_patch": "drop",
+  "paper": {
+   "case": "CVE-2020-10063",
+   "os": "Zephyr OS",
+   "vuln_type": "Integer Overflow",
+   "patch_lines": "12",
+   "analysis_ms": "0.5",
+   "ir_lines": "28",
+   "trigger": "I",
+   "exec_us": "0.36",
+   "mem_b": "400"
+  },
+  "shipped": {
+   "ir_lines": 28,
+   "ll_parses": true,
+   "ll_equals_bc": true,
+   "obj_file_bytes": 400,
+   "recompiled": {
+    "unstripped_bytes": 716,
+    "stripped_bytes": 400,
+    "text_bytes": 28,
+    "text_relocs": 0
+   },
+   "recompiled_stripped_identical": true
+  },
+  "replay": {
+   "mode": "replay",
+   "lines": [
+    48,
+    49,
+    50
+   ],
+   "exact": false,
+   "exact_ignoring_lines": false,
+   "exact_vs_shipped_bc": false,
+   "equal_after_O2": true,
+   "ir_lines": 33,
+   "analysis_time": {
+    "median_ms": 0.2,
+    "mean_ms": 0.2,
+    "min_ms": 0.2,
+    "max_ms": 0.2,
+    "n": 30
+   },
+   "trigger": {
+    "path": "postdom",
+    "kind": "I",
+    "line": "52",
+    "block": "if.end17",
+    "traced_output_identical": true
+   },
+   "obj": {
+    "unstripped_bytes": 716,
+    "stripped_bytes": 400,
+    "text_bytes": 28,
+    "text_relocs": 0
+   }
+  },
+  "source": {
+   "mode": "source",
+   "lines": [
+    31,
+    32,
+    33
+   ],
+   "exact": false,
+   "exact_ignoring_lines": false,
+   "exact_vs_shipped_bc": false,
+   "equal_after_O2": true,
+   "ir_lines": 33,
+   "analysis_time": {
+    "median_ms": 0.2,
+    "mean_ms": 0.203,
+    "min_ms": 0.2,
+    "max_ms": 0.3,
+    "n": 30
+   },
+   "trigger": {
+    "path": "postdom",
+    "kind": "I",
+    "line": "35",
+    "block": "if.end17",
+    "traced_output_identical": true
+   },
+   "obj": {
+    "unstripped_bytes": 716,
+    "stripped_bytes": 400,
+    "text_bytes": 28,
+    "text_relocs": 0
+   },
+   "trampolines": 6,
+   "instrumentation_time": {
+    "median_ms": 0.1,
+    "mean_ms": 0.1,
+    "min_ms": 0.1,
+    "max_ms": 0.1,
+    "n": 30
+   },
+   "shipped_inst_trampolines": 6
+  }
+ },
+ {
+  "case": "CVE-2020-17443",
+  "func": "pico_icmp6_send_echoreply",
+  "type_offpatch": "filter",
+  "type_patch": "drop",
+  "paper": {
+   "case": "CVE-2020-17443",
+   "os": "AMNESIA33",
+   "vuln_type": "Lack Packet Checks",
+   "patch_lines": "13",
+   "analysis_ms": "0.4",
+   "ir_lines": "49",
+   "trigger": "E",
+   "exec_us": "0.31",
+   "mem_b": "476"
+  },
+  "shipped": {
+   "ir_lines": 49,
+   "ll_parses": true,
+   "ll_equals_bc": true,
+   "obj_file_bytes": 476,
+   "recompiled": {
+    "unstripped_bytes": 816,
+    "stripped_bytes": 476,
+    "text_bytes": 22,
+    "text_relocs": 0
+   },
+   "recompiled_stripped_identical": true
+  },
+  "replay": {
+   "mode": "replay",
+   "lines": [
+    15,
+    16,
+    17
+   ],
+   "exact": true,
+   "exact_ignoring_lines": true,
+   "exact_vs_shipped_bc": true,
+   "equal_after_O2": true,
+   "ir_lines": 49,
+   "analysis_time": {
+    "median_ms": 0.2,
+    "mean_ms": 0.2,
+    "min_ms": 0.2,
+    "max_ms": 0.2,
+    "n": 30
+   },
+   "trigger": {
+    "path": "postdom",
+    "kind": "E",
+    "line": "-1",
+    "block": "entry",
+    "traced_output_identical": true
+   },
+   "obj": {
+    "unstripped_bytes": 816,
+    "stripped_bytes": 476,
+    "text_bytes": 22,
+    "text_relocs": 0
+   }
+  },
+  "source": {
+   "mode": "source",
+   "lines": [
+    15,
+    16,
+    17
+   ],
+   "exact": true,
+   "exact_ignoring_lines": true,
+   "exact_vs_shipped_bc": true,
+   "equal_after_O2": true,
+   "ir_lines": 49,
+   "analysis_time": {
+    "median_ms": 0.2,
+    "mean_ms": 0.2,
+    "min_ms": 0.2,
+    "max_ms": 0.2,
+    "n": 30
+   },
+   "trigger": {
+    "path": "postdom",
+    "kind": "E",
+    "line": "-1",
+    "block": "entry",
+    "traced_output_identical": true
+   },
+   "obj": {
+    "unstripped_bytes": 816,
+    "stripped_bytes": 476,
+    "text_bytes": 22,
+    "text_relocs": 0
+   },
+   "trampolines": 1,
+   "instrumentation_time": {
+    "median_ms": 0.0,
+    "mean_ms": 0.023,
+    "min_ms": 0.0,
+    "max_ms": 0.1,
+    "n": 30
+   },
+   "shipped_inst_trampolines": 1
+  }
+ },
+ {
+  "case": "CVE-2020-17445",
+  "func": "pico_ipv6_process_destopt",
+  "type_offpatch": "filter",
+  "type_patch": "drop",
+  "paper": {
+   "case": "CVE-2020-17445",
+   "os": "AMNESIA33",
+   "vuln_type": "Lack Option Checks",
+   "patch_lines": "25",
+   "analysis_ms": "0.9",
+   "ir_lines": "69",
+   "trigger": "C",
+   "exec_us": "0.41",
+   "mem_b": "560"
+  },
+  "shipped": {
+   "ir_lines": 69,
+   "ll_parses": true,
+   "ll_equals_bc": true,
+   "obj_file_bytes": 560,
+   "recompiled": {
+    "unstripped_bytes": 920,
+    "stripped_bytes": 560,
+    "text_bytes": 46,
+    "text_relocs": 0
+   },
+   "recompiled_stripped_identical": true
+  },
+  "replay": {
+   "mode": "replay",
+   "lines": [
+    24,
+    25,
+    26
+   ],
+   "exact": true,
+   "exact_ignoring_lines": true,
+   "exact_vs_shipped_bc": true,
+   "equal_after_O2": true,
+   "ir_lines": 69,
+   "analysis_time": {
+    "median_ms": 0.3,
+    "mean_ms": 0.3,
+    "min_ms": 0.3,
+    "max_ms": 0.3,
+    "n": 30
+   },
+   "trigger": {
+    "path": "loop-header",
+    "kind": "C",
+    "line": "20",
+    "block": "while.cond",
+    "traced_output_identical": true
+   },
+   "obj": {
+    "unstripped_bytes": 920,
+    "stripped_bytes": 560,
+    "text_bytes": 46,
+    "text_relocs": 0
+   }
+  },
+  "source": {
+   "mode": "source",
+   "lines": [
+    24,
+    25,
+    26
+   ],
+   "exact": true,
+   "exact_ignoring_lines": true,
+   "exact_vs_shipped_bc": true,
+   "equal_after_O2": true,
+   "ir_lines": 69,
+   "analysis_time": {
+    "median_ms": 0.3,
+    "mean_ms": 0.3,
+    "min_ms": 0.3,
+    "max_ms": 0.3,
+    "n": 30
+   },
+   "trigger": {
+    "path": "loop-header",
+    "kind": "C",
+    "line": "20",
+    "block": "while.cond",
+    "traced_output_identical": true
+   },
+   "obj": {
+    "unstripped_bytes": 920,
+    "stripped_bytes": 560,
+    "text_bytes": 46,
+    "text_relocs": 0
+   },
+   "trampolines": 2,
+   "instrumentation_time": {
+    "median_ms": 0.1,
+    "mean_ms": 0.1,
+    "min_ms": 0.1,
+    "max_ms": 0.1,
+    "n": 30
+   },
+   "shipped_inst_trampolines": 2
+  }
+ }
+]

@@ -1,0 +1,484 @@
+{
+ "table3_from_table5": {
+  "Libtiff": {
+   "paper": [
+    11,
+    9,
+    7,
+    8,
+    9,
+    6,
+    5.64
+   ],
+   "recomputed": [
+    11,
+    9,
+    7,
+    8,
+    9,
+    6,
+    5.64
+   ]
+  },
+  "Binutils": {
+   "paper": [
+    2,
+    2,
+    1,
+    1,
+    2,
+    1,
+    26.28
+   ],
+   "recomputed": [
+    2,
+    2,
+    1,
+    1,
+    2,
+    1,
+    26.29
+   ]
+  },
+  "Libxml2": {
+   "paper": [
+    5,
+    4,
+    3,
+    3,
+    4,
+    2,
+    13.8
+   ],
+   "recomputed": [
+    5,
+    4,
+    3,
+    3,
+    4,
+    2,
+    13.8
+   ]
+  },
+  "Libjpeg": {
+   "paper": [
+    4,
+    3,
+    1,
+    2,
+    3,
+    2,
+    12.01
+   ],
+   "recomputed": [
+    4,
+    3,
+    1,
+    2,
+    3,
+    2,
+    11.95
+   ]
+  },
+  "FFmpeg": {
+   "paper": [
+    2,
+    2,
+    1,
+    1,
+    2,
+    2,
+    8.23
+   ],
+   "recomputed": [
+    2,
+    2,
+    1,
+    1,
+    2,
+    2,
+    8.23
+   ]
+  },
+  "Jasper": {
+   "paper": [
+    2,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1.07
+   ],
+   "recomputed": [
+    2,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1.06
+   ]
+  },
+  "Coreutil": {
+   "paper": [
+    4,
+    2,
+    1,
+    2,
+    2,
+    2,
+    5.17
+   ],
+   "recomputed": [
+    4,
+    2,
+    1,
+    2,
+    2,
+    2,
+    5.17
+   ]
+  }
+ },
+ "mismatches": [
+  "Table 3 Libjpeg avg_time: paper 12.01, from Table 5 11.95"
+ ],
+ "table5_totals": {
+  "paper": {
+   "cfc": 24,
+   "patched": 24,
+   "correct": 16,
+   "distance_avg": 4.0,
+   "time_avg": 9.3
+  },
+  "recomputed": {
+   "cfc": 24,
+   "patched": 24,
+   "correct": 16,
+   "distance_avg": 3.96,
+   "time_avg": 9.3,
+   "time_max": 40.83
+  }
+ },
+ "labels": [
+  {
+   "id": "CVE-2016-5321",
+   "site_id": "CVE-2016-5321",
+   "paper": "Syn Equiv.",
+   "site": "Syn Equiv.",
+   "site_data": "libtiff-5321"
+  },
+  {
+   "id": "CVE-2014-8128",
+   "site_id": "CVE-2014-8128",
+   "paper": "Sem Equiv.",
+   "site": "Sem Equiv.",
+   "site_data": "libtiff-8128"
+  },
+  {
+   "id": "CVE-2016-5314",
+   "site_id": "CVE-2016-5314",
+   "paper": "-",
+   "site": "-",
+   "site_data": ""
+  },
+  {
+   "id": "Bugzilla 2633",
+   "site_id": "bugzilla 2633",
+   "paper": "Plausible",
+   "site": "Plausible",
+   "site_data": "libtiff-2633"
+  },
+  {
+   "id": "CVE-2016-10094",
+   "site_id": "CVE-2016-10094",
+   "paper": "Plausible",
+   "site": "Plausible",
+   "site_data": "libtiff-10094"
+  },
+  {
+   "id": "CVE-2016-3186",
+   "site_id": "CVE-2016-3186",
+   "paper": "Syn Equiv.",
+   "site": "Syn Equiv.",
+   "site_data": "libtiff-3186"
+  },
+  {
+   "id": "CVE-2017-7601",
+   "site_id": "CVE-2017-7601",
+   "paper": "Plausible",
+   "site": "Plausible",
+   "site_data": "libtiff-7601"
+  },
+  {
+   "id": "CVE-2016-9273",
+   "site_id": "CVE-2016-9273",
+   "paper": "-",
+   "site": "-",
+   "site_data": ""
+  },
+  {
+   "id": "CVE-2016-3623",
+   "site_id": "CVE-2016-3623",
+   "paper": "Sem Equiv.",
+   "site": "Sem Equiv.",
+   "site_data": "libtiff-3623"
+  },
+  {
+   "id": "CVE-2017-7595",
+   "site_id": "CVE-2017-7595",
+   "paper": "Sem Equiv.",
+   "site": "Sem Equiv.",
+   "site_data": "libtiff-7595"
+  },
+  {
+   "id": "Bugzilla 2611",
+   "site_id": "bugzilla 2611",
+   "paper": "Sem Equiv.",
+   "site": "Sem Equiv.",
+   "site_data": "libtiff-2611"
+  },
+  {
+   "id": "CVE-2018-10372",
+   "site_id": "CVE-2018-10372",
+   "paper": "Plausible",
+   "site": "Plausible",
+   "site_data": "binutils-10372"
+  },
+  {
+   "id": "CVE-2017-15025",
+   "site_id": "CVE-2017-15025",
+   "paper": "Sem Equiv.",
+   "site": "Sem Equiv.",
+   "site_data": "binutils-15025"
+  },
+  {
+   "id": "CVE-2016-1834",
+   "site_id": "CVE-2016-1834",
+   "paper": "Plausible",
+   "site": "Plausible",
+   "site_data": "libxml2-1834"
+  },
+  {
+   "id": "CVE-2016-1839",
+   "site_id": "CVE-2016-1839",
+   "paper": "-",
+   "site": "-",
+   "site_data": ""
+  },
+  {
+   "id": "CVE-2016-1838",
+   "site_id": "CVE-2016-1838",
+   "paper": "Plausible",
+   "site": "Plausible",
+   "site_data": "libxml2-1838"
+  },
+  {
+   "id": "CVE-2012-5134",
+   "site_id": "CVE-2012-5134",
+   "paper": "Syn Equiv.",
+   "site": "Syn Equiv.",
+   "site_data": "libxml2-5134"
+  },
+  {
+   "id": "CVE-2017-5969",
+   "site_id": "CVE-2017-5969",
+   "paper": "Syn Equiv.",
+   "site": "Syn Equiv.",
+   "site_data": "libxml2-5969"
+  },
+  {
+   "id": "CVE-2018-14498",
+   "site_id": "CVE-2018-14498",
+   "paper": "Plausible",
+   "site": "Plausible",
+   "site_data": "libjpeg-14498"
+  },
+  {
+   "id": "CVE-2018-19664",
+   "site_id": "CVE-2018-19664",
+   "paper": "-",
+   "site": "-",
+   "site_data": ""
+  },
+  {
+   "id": "CVE-2017-15232",
+   "site_id": "CVE-2017-15232",
+   "paper": "Sem Equiv.",
+   "site": "Sem Equiv.",
+   "site_data": "libjpeg-15232"
+  },
+  {
+   "id": "CVE-2012-2806",
+   "site_id": "CVE-2012-2806",
+   "paper": "Sem Equiv.",
+   "site": "Sem Equiv.",
+   "site_data": "libjpeg-2806"
+  },
+  {
+   "id": "CVE-2017-9992",
+   "site_id": "CVE-2017-9992",
+   "paper": "Sem Equiv.",
+   "site": "Sem Equiv.",
+   "site_data": "ffmpeg-9995"
+  },
+  {
+   "id": "Bugzilla-1404",
+   "site_id": "Bugzilla-1404",
+   "paper": "Sem Equiv.",
+   "site": "Sem Equiv.",
+   "site_data": ""
+  },
+  {
+   "id": "CVE-2016-8691",
+   "site_id": "CVE-2016-8691",
+   "paper": "Sem Equiv.",
+   "site": "Sem Equiv.",
+   "site_data": "jasper-8691"
+  },
+  {
+   "id": "CVE-2016-9387",
+   "site_id": "CVE-2016-9387",
+   "paper": "Plausible",
+   "site": "Plausible",
+   "site_data": "jasper-9387"
+  },
+  {
+   "id": "Bugzilla-26545",
+   "site_id": "Bugzilla 26545",
+   "paper": "Syn Equiv.",
+   "site": "Syn Equiv.",
+   "site_data": "coreutils-26545"
+  },
+  {
+   "id": "Bugzilla-25003",
+   "site_id": "GNUBug 25003",
+   "paper": "Syn Equiv.",
+   "site": "Syn Equiv.",
+   "site_data": "coreutils-25003"
+  },
+  {
+   "id": "GNUBug-25023",
+   "site_id": "GNUBug 25023",
+   "paper": "-",
+   "site": "-",
+   "site_data": ""
+  },
+  {
+   "id": "GNUBug-19784",
+   "site_id": "Bugzilla 19784",
+   "paper": "-",
+   "site": "-",
+   "site_data": ""
+  }
+ ],
+ "site_raw_files": {
+  "CVE-2016-5321": [
+   "constraints.txt",
+   "fix_stm.txt",
+   "patch"
+  ],
+  "CVE-2014-8128": [
+   "constraints.txt",
+   "fix_stm.txt",
+   "patch"
+  ],
+  "Bugzilla 2633": [
+   "constraints.txt",
+   "fix_stm.txt"
+  ],
+  "CVE-2016-10094": [
+   "constraints.txt",
+   "fix_stm.txt",
+   "patch"
+  ],
+  "CVE-2016-3186": [
+   "constraints.txt",
+   "fix_stm.txt",
+   "patch"
+  ],
+  "CVE-2017-7601": [
+   "constraints.txt",
+   "patch"
+  ],
+  "CVE-2016-3623": [
+   "constraints.txt",
+   "fix_stm.txt",
+   "patch"
+  ],
+  "CVE-2017-7595": [
+   "patch"
+  ],
+  "Bugzilla 2611": [
+   "fix_stm.txt",
+   "patch"
+  ],
+  "CVE-2018-10372": [
+   "constraints.txt",
+   "fix_stm.txt",
+   "patch"
+  ],
+  "CVE-2017-15025": [
+   "fix_stm.txt",
+   "patch"
+  ],
+  "CVE-2016-1834": [
+   "constraints.txt",
+   "fix_stm.txt",
+   "patch"
+  ],
+  "CVE-2016-1838": [
+   "constraints.txt",
+   "fix_stm.txt",
+   "patch"
+  ],
+  "CVE-2012-5134": [
+   "constraints.txt",
+   "fix_stm.txt",
+   "patch"
+  ],
+  "CVE-2017-5969": [
+   "fix_stm.txt",
+   "patch"
+  ],
+  "CVE-2018-14498": [
+   "constraints.txt",
+   "fix_stm.txt",
+   "patch"
+  ],
+  "CVE-2017-15232": [
+   "fix_stm.txt",
+   "patch"
+  ],
+  "CVE-2012-2806": [
+   "fix_stm.txt",
+   "patch"
+  ],
+  "CVE-2017-9992": [
+   "fix_stm.txt",
+   "patch"
+  ],
+  "CVE-2016-8691": [
+   "patch"
+  ],
+  "CVE-2016-9387": [
+   "constraints.txt",
+   "fix_stm.txt",
+   "patch"
+  ],
+  "Bugzilla-26545": [
+   "constraints.txt",
+   "fix_stm.txt",
+   "patch"
+  ],
+  "Bugzilla-25003": [
+   "constraints.txt",
+   "fix_stm.txt",
+   "patch"
+  ]
+ },
+ "patched_without_site_data": [
+  "Bugzilla-1404"
+ ]
+}
