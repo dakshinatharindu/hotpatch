@@ -1,6 +1,7 @@
 # Paper plan: day-zero hotpatches for MCU firmware
 
-Draft 1, 2026-12-03. This is a proposal for discussion; nothing in it has been built. Claims about prior work
+Draft 2, 2026-12-03. Your answers to the §9 questions are folded in, and [TASKS.md](TASKS.md) splits the work
+into tasks. Nothing in it has been built yet. Claims about prior work
 were checked against the papers or their artifacts (sources at the end). Numbers marked **target** are
 hypotheses that Phase 1 has to confirm or kill.
 
@@ -93,7 +94,7 @@ Abbreviations in the table:
 - *Bowknots* — closest on rejection safety. But it works in the Linux kernel, undoes effects per syscall, and
   needs no hardware semantics.
 - *"ExtractFix/VulnFix, or an LLM, followed by AutoPatch"* — the obvious pipeline. It becomes an explicit
-  baseline (B3/B4 in §4.4).
+  baseline (BL3/BL4 in §4.4).
 
 ---
 
@@ -149,7 +150,7 @@ points, and the share where the nearest point is not safe.
 
 | # | Challenge on MCUs | Technique | What we measure |
 |---|---|---|---|
-| C1 | **Inputs arrive through hardware.** Data comes in through DMA and FIFOs, and lengths come from registers or DMA descriptors. Reads can have side effects (clear-on-read status, FIFO pop), so a filter cannot simply re-read them. | **Hardware-aware lifting.** It uses the SVD `readAction` and `modifiedWriteValues` fields, reusing RegTrace's SVD layer. Predicates use the captured value, not a re-read, and decision points can sit in the driver. | Share of conditions that depend on peripheral-delivered values (F5); how often the driver level is the best point. |
+| C1 | **Inputs arrive through hardware.** Data comes in through DMA and FIFOs, and lengths come from registers or DMA descriptors. Reads can have side effects (clear-on-read status, FIFO pop), so a filter cannot simply re-read them. | **Hardware-aware lifting.** It uses the SVD `readAction` and `modifiedWriteValues` fields, through our own SVD layer (RegTrace-style, built for this paper). Predicates use the captured value, not a re-read, and decision points can sit in the driver. | Share of conditions that depend on peripheral-delivered values (F5); how often the driver level is the best point. |
 | C2 | **Rejecting input without processes.** DROP is an early return from a function that may hold a `net_buf`, a mutex or a half-serviced peripheral. In an ISR, returning without acking the interrupt causes an interrupt storm. Not returning a DMA descriptor stalls RX once the ring is used up. The return value can also encode buffer ownership: the RapidPatch filter for CVE-2018-16603 returns `pdFAIL` on purpose (*verify*: in FreeRTOS+TCP, `pdFAIL` probably means "caller frees the buffer"). | **Obligation analysis.** Mine the must-effects of normal exits from the shipped firmware (RegTrace's premise: the shipped binary is the spec). Require every rejection path to perform them. Prefer existing error paths that already do (rescue points, as in ASSURE and Talos); otherwise synthesize compensation. Validate by injecting drops, checking invariants and comparing MMIO traces. | Share of naive DROPs that are unsafe; buffer leaks, stalls and livelocks under sustained attack. |
 | C3 | **Deadlines.** Filters run in ISR or network-thread context. A check lifted through a loop becomes a loop, such as re-walking all CoAP options. RapidPatch caps iterations at runtime, so a filter that hits the cap fails either open or closed. | **WCET-bounded synthesis.** Compute a static bound from input-size bounds, then choose by budget among a precise slice, a summarized predicate and an earlier or later point. | Static bound vs. cycles measured with DWT on boards; added latency and jitter on benign workloads. |
 | C4 | **Shipped builds are optimized.** At `-Os`/LTO, live values sit in registers. Patch points are fixed at build time, and the hardware FPB/DWT comparators are few. | **Binding.** Prefer function-entry points, where the AAPCS calling convention fixes where values live. For points inside a function, use DWARF location lists or stack-map records emitted by our pass. Study placement policies. | Binding success at `-O0`/`-Os`/`-O2`/LTO; day-zero coverage vs. instrumentation overhead. |
@@ -180,7 +181,7 @@ points, and the share where the nearest point is not safe.
      precision, values bindable
   5. Emit: C -> eBPF (RapidPatch runtime) or native code (AutoPatch runtime)
      Verify: PoC replay, bounded proof, benign suite, MMIO non-interference
-     (RegTrace), attack-stress run. Install on QEMU or a board.
+     (our own trace checker), attack-stress run. Install on QEMU or a board.
  FALLBACKS (stretch)
   - MPU/DWT guard on the overflowed object, recovering at the nearest safe point
   - Talos-style feature disable, reported as degraded service
@@ -243,11 +244,15 @@ In practice, the reproducers come from fuzzing-paper artifacts and from upstream
 - **Scale:** Zephyr `native_sim` with ASan and UBSan (the board documents both), plus the host ports of RIOT,
   Contiki-NG and FreeRTOS.
 - **ARM `-Os` builds:** QEMU (mps2-an385 for Cortex-M3, mps2-an521 for M33) and Renode (nRF52840).
-- **Boards:**
-  - nRF52840-DK, which RapidPatch, AutoPatch, Kintsugi and StackPatch all used, so numbers are comparable;
-  - an STM32 Nucleo-F4;
-  - one ARMv8-M board (no FPB remap);
-  - optionally one RISC-V board.
+- **Boards.** You have STM32, other Cortex-M, Intel, TI, RISC-V and Raspberry Pi boards; we pick the exact
+  models in T2.9. Proposed mix:
+  - an STM32 board (Cortex-M4 or M7);
+  - one ARMv8-M board (Cortex-M33; no FPB remap);
+  - one RISC-V board;
+  - optionally a TI board, for a second vendor's peripherals;
+  - an nRF52840-DK if one is available: RapidPatch, AutoPatch, Kintsugi and StackPatch all used it, so
+    numbers would be directly comparable;
+  - a Raspberry Pi as the traffic generator and test controller.
 
 ### 4.3 Research questions
 
@@ -255,7 +260,7 @@ In practice, the reproducers come from fuzzing-paper artifacts and from upstream
 |---|---|---|---|
 | RQ1 Study | How far are crash sites from patch points, and how often does a safe decision point exist? | instructions/branches/loops/calls/stores to the nearest point; window outcome; hardware-dependence class | 3–4 figures, benchmark table |
 | RQ2 Security | Does the filter block the PoC and its variants? | PoC blocked; bounded proof; share of symbolically generated exploit variants blocked | per-CVE table |
-| RQ3 Precision | Is benign behavior preserved? How far is the filter from the official fix? | regression and conformance tests, traffic replays; model-counted over-blocking vs. the official fix (symDiff/QPE); MMIO non-interference (RegTrace) | scatter of over-blocking vs. WCET |
+| RQ3 Precision | Is benign behavior preserved? How far is the filter from the official fix? | regression and conformance tests, traffic replays; model-counted over-blocking vs. the official fix (symDiff/QPE); MMIO non-interference (our own trace checker) | scatter of over-blocking vs. WCET |
 | RQ4 Safe rejection | Does the device stay healthy under sustained attack? | drop-injection map over all patch points (failure classes); pool exhaustion, livelock, watchdog resets for naive DROP vs. ours | buffer-pool time series; failure-class table |
 | RQ5 Real time | Do filters fit the budget? | static WCET vs. measured DWT cycles; latency and jitter (CoAP, MQTT, BLE, control loop); ISR-context filters | box plots per board |
 | RQ6 Deployability | Does it work on shipped builds, and which patch-point placement is best? | binding success at `-O0`/`-Os`/`-O2`/LTO with GCC and Clang; coverage vs. code size and latency per placement policy; **time-split readiness**: policy fixed on pre-2021 CVEs, evaluated on 2021–2025 CVEs | Pareto plot |
@@ -266,15 +271,17 @@ In practice, the reproducers come from fuzzing-paper artifacts and from upstream
 
 ### 4.4 Baselines
 
+IDs are `BL<n>` because `b1` and `b2` in the repo already name our reproductions of AutoPatch and ExtractFix.
+
 | ID | Baseline | Available at day zero? |
 |---|---|---|
-| B0 | Official fix + AutoPatch | No (oracle) |
-| B1 | The obvious approach: the crash-site check at the nearest AutoPatch trampoline, then DROP | Yes |
-| B2 | Talos-style: reject at function entry unconditionally | Yes |
-| B3 | Source repair from the crash (VulnFix; a re-implemented ExtractFix-style constraint) converted to a hotpatch with AutoPatch | Yes |
-| B4 | An LLM repairs from the sanitizer log (San2Patch-style), converted with AutoPatch | Yes |
-| B4′ | An LLM writes the filter hotpatch directly | Yes |
-| B5 | Expert filters: RapidPatch's hand-written eBPF filters (code for about 10 CVEs in its repo). For the six AMNESIA:33 CVEs with no official fix, RapidPatch gives only a one-line filter description (Table 7) and did not evaluate them, so we implement those descriptions. | Partly (expert time) |
+| BL0 | Official fix + AutoPatch | No (oracle) |
+| BL1 | The obvious approach: the crash-site check at the nearest AutoPatch trampoline, then DROP | Yes |
+| BL2 | Talos-style: reject at function entry unconditionally | Yes |
+| BL3 | Source repair from the crash (VulnFix; a re-implemented ExtractFix-style constraint) converted to a hotpatch with AutoPatch | Yes |
+| BL4 | An LLM repairs from the sanitizer log (San2Patch-style), converted with AutoPatch | Yes |
+| BL4′ | An LLM writes the filter hotpatch directly | Yes |
+| BL5 | Expert filters: RapidPatch's hand-written eBPF filters (code for about 10 CVEs in its repo). For the six AMNESIA:33 CVEs with no official fix, RapidPatch gives only a one-line filter description (Table 7) and did not evaluate them, so we implement those descriptions. | Partly (expert time) |
 
 ### 4.5 Target claims (hypotheses, not results)
 
@@ -296,10 +303,10 @@ system:
 | New ID | What | Why it's cheap |
 |---|---|---|
 | E6 | **Drop-injection on Zephyr `native_sim`.** Force an error return at the entry of each function in `subsys/net` and the BT host. Run Zephyr's own tests and check pools, locks, thread states and timeouts. | It needs no CVE at all, takes about a week, and answers G2. |
-| E7 | **Classify every candidate CVE's condition** as peripheral-delivered data, peripheral register value, or software-only, from the fix diffs. | Reads diffs only; answers G3. |
+| E7 | *Merged into E5 (2026-12-03); see T1.4.* **Classify every candidate CVE's condition** as peripheral-delivered data, peripheral register value, or software-only, from the fix diffs. | Reads diffs only; answers G3. |
 | E8 | **Window check on the 2 seeds plus about 8 CVEs that have reproducers.** | Answers G1 early. |
 
-**Decision gates (end of January 2027)**
+**Decision gates (evaluated in T1.12)**
 
 | Gate | Pass | If it fails |
 |---|---|---|
@@ -333,7 +340,7 @@ system:
 | The filter only blocks the PoC (overfitting). | Generate exploit variants symbolically. The bounded proof covers all paths from `p` to the crash site, not only the PoC's path. |
 | A variant crashes at a different site with the same root cause. | "Sibling-sink" generalization: add the crash-free conditions of other sinks that use the same tainted value. Report misses honestly. |
 | MCU memory corruption often does not crash (Muench et al., NDSS'18). | Use sanitizers on `native_sim` and emulator-level detectors. A board only replays an input already confirmed elsewhere. |
-| "This is just ExtractFix + AutoPatch." | Make that pipeline baseline B3 and show where it fails on obligations, timing and binding. |
+| "This is just ExtractFix + AutoPatch." | Make that pipeline baseline BL3 and show where it fails on obligations, timing and binding. |
 | Using the debug units is itself a risk (FPB/DWT misuse; "When Memory Mappings Attack"). | Keep software patch points as the default; FPB/DWT only as a fallback, with that threat discussed. |
 | Scope creep. | The gates in §5; optional extensions are capped at one. |
 
@@ -341,39 +348,34 @@ system:
 
 ## 8. Timeline and venue
 
-- **USENIX Security '27, cycle 2 (Jan 26, 2027): too soon.** Registration closes Jan 19, the limit is 13
-  pages, and an Open Science appendix is required.
-- **Realistic targets** (dates not yet published, so confirm when the calls appear):
-  - IEEE S&P '28, cycle 1: usually early June.
-  - USENIX Security '28, cycle 1: usually late August.
-  - CCS '27, cycle 2: about Apr 29, 2027, according to an aggregator site; not confirmed.
+**No fixed deadline for now (your decision, 2026-12-03).** We choose the venue once there are results, after
+the Phase 1 gate review (T1.12). The work order is in [TASKS.md](TASKS.md): Phase 1 feasibility (gates
+G1–G4), Phase 2 build, Phase 3 evaluation, Phase 4 writing.
 
-**Suggested schedule toward June 2027, keeping August as the fallback**
-
-| Month | Work |
-|---|---|
-| Dec | E1 (seeds + ~8 CVEs with reproducers), E6 drop-injection, E7 classification |
-| Jan | E2 patch-point pass; E3 by hand on the seeds; G1–G4 decisions |
-| Feb | Lifting and slicing, obligation profiler, eBPF emitter; 10 CVEs end to end |
-| Mar | Scale to ~40 CVEs; baselines B1–B5 |
-| Apr | Board timing and stress tests; case studies; ablations |
-| May | Writing and artifact |
+For reference when we choose (confirm the dates when the calls appear):
+- USENIX Security '27, cycle 2 (Jan 26, 2027): too soon. The limit is 13 pages, and an Open Science
+  appendix is required.
+- IEEE S&P '28, cycle 1: usually early June.
+- USENIX Security '28, cycle 1: usually late August.
+- CCS '27, cycle 2: about Apr 29, 2027, according to an aggregator site; not confirmed.
 
 ---
 
-## 9. What I need from you
+## 9. Your answers (2026-12-03)
 
-1. **Venue and deadline.** Which of the targets in §8?
-2. **Boards.** Which do you have or can get (nRF52840-DK, an STM32 Nucleo, a Cortex-M33 board, a RISC-V
-   board)? Do you have a debug probe (J-Link or ST-Link) and a power profiler?
-3. **Data sources.** CLAUDE.md lists advisories, regression tests and hand-built PoCs. May I add *published
-   reproducers from fuzzing-paper artifacts* for known CVEs (Fuzzware, Hoedur)? We would not run any fuzzer.
-4. **LLMs.** Baselines only (B4/B4′), or also an optional solver-checked helper? This affects how the paper
-   relates to the FirmTwin proposal.
-5. **Group tools.** Can we reuse FirmWall's directed symbolic execution, and RegTrace? RegTrace is under DAC
-   review, so it has to be cited in the third person.
-6. **Error-path bugs.** Drop-injection (E6) may expose real bugs in Zephyr error paths. Should we report them
-   upstream as a side result, without framing the paper as bug hunting?
+Recorded in DECISIONS.md.
+
+1. **Venue and deadline.** None fixed; we decide once there are results (after T1.12).
+2. **Boards.** You have STM32, other Cortex-M, Intel, TI, RISC-V and Raspberry Pi boards. I still need the
+   exact models and debug probes (J-Link, ST-Link, power profiler) before T2.9.
+3. **Data sources.** Left to me. Decision: published reproducers from fuzzing-paper artifacts (Fuzzware,
+   Hoedur) are a PoC source, replay only, and every PoC is labeled with its source. CLAUDE.md is updated.
+4. **LLMs.** Decided after the Phase 1 experiments (T1.12). Phase 1 uses no LLMs.
+5. **Group tools.** We build our own versions for this paper: lifting, the SVD layer and the MMIO-trace
+   checker. FirmWall and RegTrace are cited, not reused. RegTrace is under DAC review, so it is cited in
+   the third person.
+6. **Error-path bugs.** Yes, we report them upstream (T3.10). Security-relevant ones go through the
+   project's security process; I draft, you send.
 
 ---
 

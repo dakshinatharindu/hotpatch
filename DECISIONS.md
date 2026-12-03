@@ -78,3 +78,23 @@ One line of rationale per choice. Newest at the bottom.
   test binaries. The old one does not reproduce test1 or test3.
 - **RapidPatch Python deps live only in the `rapidpatch` image,** not in `/opt/venv`. Its code is
   untrusted and only needed there.
+
+## Paper direction (2026-12-03)
+
+- **No fixed venue or deadline yet.** Chosen after the Phase 1 gate review (T1.12), once there are
+  results (user's decision).
+- **Published reproducers from fuzzing-paper artifacts are a PoC source, replay only.** Zephyr's
+  advisories contain no PoCs, and the Fuzzware and Hoedur artifacts are the main public source of real
+  crash inputs for known embedded CVEs. We never run a fuzzer, and each PoC records its source so
+  results can be split by it.
+- **The LLM role is decided after Phase 1 (T1.12).** Phase 1 uses no LLMs.
+- **Own implementations instead of FirmWall's symbolic execution and RegTrace** (user's decision).
+  Both are cited as related work, not reused as code.
+- **Error-path bugs found by drop injection are reported upstream (T3.10).** Security-relevant ones go
+  through the project's security process; Claude drafts, the user sends.
+- **Paper baselines are named BL0–BL5.** `b1`/`b2` in the repo already name the reproductions of
+  AutoPatch and ExtractFix.
+- **The plan's E7 is merged into E5.** Both classify how each crash-free condition depends on
+  hardware state.
+- **Work runs as tasks in TASKS.md, one per prompt.** The user reviews each result before the next
+  task starts.

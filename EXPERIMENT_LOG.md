@@ -158,3 +158,25 @@ untouched; whole pipeline reruns in ~25 s):
 **Next step**: E1 for the seed CVEs CVE-2020-10062 and CVE-2020-10063. RapidPatch's
 `dummy_cve` port of 10062 and its eBPF filter are a ready reference for the PoC and the
 "official-patch-equivalent" filter.
+
+## 2026-12-03 — Paper direction and task list
+
+**What ran**
+- No experiments. Literature and artifact research for the paper direction, written up in
+  `PAPER_PLAN.md`.
+- The user's answers to its §9 questions are folded in (DECISIONS.md). `TASKS.md` splits the work
+  into tasks run one prompt at a time.
+
+**Result**
+- Thesis: a crash input is enough to protect deployed MCU firmware if generation finds a safe
+  decision point: a pure, time-bounded check exists there, and rejecting from there leaves the
+  device consistent.
+- Phase 1 = T1.1–T1.12, ending with the go/no-go gates G1–G4.
+
+**Surprises**
+- None of the 2017–2025 Zephyr advisories includes a PoC.
+- RapidPatch's 62-CVE table exists only in the paper (Table 7), not in its repo.
+- RapidPatch and AutoPatch both excluded the six AMNESIA:33 CVEs that have no official fix. These
+  are exactly the day-zero cases.
+
+**Next step**: T1.1, the seed CVEs as benchmark entries.

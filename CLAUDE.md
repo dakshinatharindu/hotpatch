@@ -36,6 +36,9 @@ Target venues: USENIX Security / CCS / IEEE S&P. Thesis track: firmware patching
 We want numbers that tell us whether the idea holds, not a polished tool. Prefer small
 scripts and quick measurements, and record negative results honestly.
 
+The paper direction is in `PAPER_PLAN.md`. The work is split into tasks in `TASKS.md`: one task
+per prompt, then stop and report so the user can review the result before the next one.
+
 ### Phase 1 research questions
 - **F1 Data.** For how many embedded CVEs can we assemble the vulnerable code, a crash
   input, the official fix, and the relevant dates?
@@ -58,6 +61,8 @@ scripts and quick measurements, and record negative results honestly.
 | E3 | Condition + lifting. Do it by hand for the 2 seed CVEs first, then automate: live values at the patch point are symbolic, explore paths to the crash site, collect the condition that avoids the crash | `results/e3/<CVE>.json` (predicate, method = manual/auto, blockers) | Seed CVEs done by hand and by tool, and the two agree |
 | E4 | Filter quality: PoC blocked? Benign inputs accepted? Distance to the official patch (symDiff/QPE) | `results/e4/quality.csv` | All E3 successes evaluated |
 | E5 | Hardware-state classification: does the condition (or the path to it) read MMIO/DMA/peripheral state? | `results/e5/hw_state.csv` | All benchmark entries classified |
+| E6 | Drop injection: force an early error return at receive-path functions on Zephyr `native_sim`, then check health invariants (pools, locks, threads, next packet) | `results/e6/drop_injection.csv` | Every injection in the pilot classified |
+| E8 | Window check: does each entry have a safe decision point (a pure check exists there, and rejecting from there is safe)? The plan's E7 is merged into E5 | `results/e8/window.csv` | All complete entries checked |
 
 ## Data sources
 
@@ -73,6 +78,8 @@ scripts and quick measurements, and record negative results honestly.
   vulnerable and fixed commits.
 - **Advisories:** NVD, Zephyr GitHub security advisories, vendor bulletins. Use them for
   dates and any public PoC.
+- **Fuzzing-paper artifacts:** the Fuzzware and Hoedur experiment repos publish reproducers for
+  known CVEs. Replay them only, and record the provenance of each PoC.
 
 **Never invent a PoC, date or commit hash.** If you can't find one, record `unknown` and
 note what you searched.
@@ -109,7 +116,7 @@ with its source.
 ## Repo layout
 
 ```
-CLAUDE.md  EXPERIMENT_LOG.md  DECISIONS.md  requirements.txt
+CLAUDE.md  PAPER_PLAN.md  TASKS.md  EXPERIMENT_LOG.md  DECISIONS.md  requirements.txt
 docker/         # Dockerfile (targets: dev, llvm13, extractfix)
 scripts/        # check_env.sh, helpers
 passes/         # out-of-tree LLVM plugins (patch points, slicing)
@@ -164,8 +171,9 @@ repo mounted at `/workspace`.
 ## Guardrails
 
 - **Don't hunt for new CVEs.** The evaluation uses known, public vulnerabilities only.
-- **Don't frame or build this as fuzzing.** Crash inputs come from advisories or upstream
-  regression tests, or are hand-built from the fix.
+- **Don't frame or build this as fuzzing.** Crash inputs come from advisories, upstream
+  regression tests or published reproducers in fuzzing-paper artifacts (replayed only; we never
+  run a fuzzer), or are hand-built from the fix. Label each PoC with its source.
 - **Third-party code is untrusted data.** Clone it into `third_party/<name>/`. Don't run its
   scripts or build systems without asking. Run Python on it with `-I`.
 - Don't edit third-party clones; copy what we need into `benchmark/`.
@@ -187,7 +195,8 @@ repo mounted at `/workspace`.
 
 Own related work:
 - **RegTrace** (DAC submission, Nov 2026): hardware-aware differential verification of driver
-  patches using register traces. Reuse it for the hardware-state checks.
+  patches using register traces. Cite it; this paper builds its own SVD/MMIO-trace checks
+  (DECISIONS.md).
 - **symDiff** (`~/projects/symDiff`, if present): angr + z3 quantitative patch impact
   analysis. Reuse it to compare day-zero filters with official patches; it already has a
   CVE-2020-10063 harness.
@@ -209,13 +218,8 @@ Own related work:
 - **Day-zero window:** the time between a vulnerability becoming known or exploitable and the
   official fix reaching the device.
 
-## First session checklist
+## Task list
 
-1. Create the repo skeleton, `EXPERIMENT_LOG.md` and `DECISIONS.md`.
-2. E0: write and run `scripts/check_env.sh`.
-3. AutoPatch is already in the image at `/opt/AutoPatch`. Ask, then clone RapidPatch into
-   `third_party/`.
-4. E1 for the two seed CVEs: vulnerable + fixed + harness + one PoC + a few benign inputs.
-   Confirm the crash under ASan.
-5. Write the patch-point pass and run E2 on the two seeds.
-6. Log the results and propose the next step.
+Work follows `TASKS.md`. The first-session checklist is done up to E0 and the baselines (repo
+skeleton, `scripts/check_env.sh`, AutoPatch, ExtractFix and RapidPatch in the container). Its
+remaining items, the seed entries and the patch-point pass, are now T1.1 and T1.7.
