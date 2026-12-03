@@ -1,5 +1,5 @@
 # Inputs the AutoPatch authors typed into instrument.sh / analysis.sh. The artifact does not
-# record them; they were recovered by recover_inputs.py (results/b1/recovered_inputs.json).
+# record them; they were recovered by recover_inputs.py (results/recovered_inputs.json).
 # Rule: sp_lines = the official check in the reduced source, from its first line to the closing
 # brace, chosen from the set of inputs that reproduce the shipped hotpatch exactly
 # (method: manual pick from automated match set). 10021 and 10063 have no exact match;

@@ -121,6 +121,7 @@ docker/         # Dockerfile (targets: dev, llvm13, extractfix)
 scripts/        # check_env.sh, helpers
 passes/         # out-of-tree LLVM plugins (patch points, slicing)
 benchmark/      # one folder per CVE (format above)
+baselines/      # reproductions of AutoPatch, ExtractFix, RapidPatch (scripts + their results)
 experiments/    # eN_<name>/ — one script per experiment
 results/        # eN/ — machine-readable outputs only (csv/json)
 third_party/    # untrusted clones (AutoPatch, RapidPatch, upstream repos)

@@ -98,3 +98,10 @@ One line of rationale per choice. Newest at the bottom.
   hardware state.
 - **Work runs as tasks in TASKS.md, one per prompt.** The user reviews each result before the next
   task starts.
+
+## Repo layout (2026-12-03)
+
+- **Tool reproductions moved to `baselines/<tool>/`** (scripts, `smoke.sh`, `results/`). This supersedes
+  the `experiments/bN_*/` + `results/bN/` layout above: `experiments/` and `results/` now hold only
+  our own E-numbered work. The tag `baseline-repro-2026-12` (commit `3ecac8e`) keeps the old layout
+  that earlier log entries refer to.

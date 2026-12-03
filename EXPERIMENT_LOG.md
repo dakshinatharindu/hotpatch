@@ -180,3 +180,11 @@ untouched; whole pipeline reruns in ~25 s):
   are exactly the day-zero cases.
 
 **Next step**: T1.1, the seed CVEs as benchmark entries.
+
+## 2026-12-03 — Repo tidy
+
+- Tagged `3ecac8e` as `baseline-repro-2026-12`. Moved the AutoPatch, ExtractFix and RapidPatch
+  reproductions into `baselines/` (paths inside the scripts and docker/README.md updated). Older
+  log entries keep their original paths, which are valid at that tag.
+- Nothing was re-run after the move; `py_compile` and `bash -n` pass, and the scripts' relative
+  paths resolve.

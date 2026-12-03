@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # B2: runs INSIDE the ExtractFix demo container (the authors' image, unchanged). From the HOST:
-#   scripts/dev.sh extractfix bash /workspace/experiments/b2_extractfix_repro/in_container.sh [RUNS]
+#   scripts/dev.sh extractfix bash /workspace/baselines/extractfix/in_container.sh [RUNS]
 # 1. inventory of the image (subjects present, tools, setup.sh)    -> raw/inventory.txt
 # 2. copy of the demo subject's small files (sources, driver, test)  -> third_party/extractfix-demo/
 # 3. RUNS runs (default 3) of the demo command from demo.pdf, each from a pristine copy of
@@ -9,7 +9,7 @@
 # Only /ExtractFix/demo/libtiff-5321 is touched (restored before each run); the container is --rm.
 set -o pipefail
 RUNS=${1:-3}
-HERE=/workspace/experiments/b2_extractfix_repro
+HERE=/workspace/baselines/extractfix
 RAW=$HERE/raw
 SRC=/workspace/third_party/extractfix-demo
 OWNER=$(stat -c %u:%g /workspace)

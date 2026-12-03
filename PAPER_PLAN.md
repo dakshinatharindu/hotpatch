@@ -271,7 +271,8 @@ In practice, the reproducers come from fuzzing-paper artifacts and from upstream
 
 ### 4.4 Baselines
 
-IDs are `BL<n>` because `b1` and `b2` in the repo already name our reproductions of AutoPatch and ExtractFix.
+IDs are `BL<n>` because B1/B2 in the experiment log already name our reproductions of AutoPatch and ExtractFix
+(now in `baselines/`).
 
 | ID | Baseline | Available at day zero? |
 |---|---|---|

@@ -3,7 +3,7 @@
 - Table 5 totals (CFC, patched, correct, distance avg, time avg).
 - Table 5 correctness labels vs the labels on extractfix.github.io (site_table.csv).
 - Which raw-data files the site actually serves (third_party/extractfix-site, from fetch_site.py).
-Writes results/b2/reported_consistency.json. Run: python -I check_reported.py
+Writes results/reported_consistency.json. Run: python -I check_reported.py
 """
 import csv
 import json
@@ -11,7 +11,7 @@ import os
 import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-RES = os.path.join(HERE, '../../results/b2')
+RES = os.path.join(HERE, 'results')
 SITE_RAW = os.path.join(HERE, '../../third_party/extractfix-site')
 
 # Table 3, second part (authors' benchmark): defects, CFC, T1, T3, patches, correct, avg time (min)

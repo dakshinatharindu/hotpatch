@@ -53,13 +53,13 @@ bash /opt/AutoPatch/Scripts/instrument.sh /tmp/patchedFunc.c        # answers: t
 bash /opt/AutoPatch/Scripts/analysis.sh  /tmp/patchedFunc-inst.bc
 ```
 
-Non-interactive smoke test (PC evaluation + first pass): `scripts/smoke_autopatch.sh`.
+Non-interactive smoke test (PC evaluation + first pass): `baselines/autopatch/smoke.sh`.
 
 ExtractFix (demo PDF):
 
 ```sh
 scripts/dev.sh extractfix                                   # interactive shell, then follow the PDF
-scripts/dev.sh extractfix bash /workspace/scripts/smoke_extractfix.sh   # libtiff-5321 demo
+scripts/dev.sh extractfix bash /workspace/baselines/extractfix/smoke.sh   # libtiff-5321 demo
 ```
 
 The ExtractFix container runs as root, so files it writes into `/workspace` are root-owned.
@@ -68,7 +68,7 @@ RapidPatch (target `rapidpatch`: the authors' AE image `cbackyx/rapidpatch-ae:v2
 clang-10 and the Toolchain's Python packages):
 
 ```sh
-scripts/dev.sh rapidpatch bash /workspace/scripts/smoke_rapidpatch.sh   # QEMU demo + eBPF toolchain
+scripts/dev.sh rapidpatch bash /workspace/baselines/rapidpatch/smoke.sh   # QEMU demo + eBPF toolchain
 scripts/dev.sh rapidpatch            # interactive; then: source test_rapidpatch.sh
                                      # at the "$" prompt: run 5, run 6, run 5, run 7; Ctrl-A x quits
 ```

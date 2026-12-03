@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # RapidPatch original artifact, run INSIDE the rapidpatch container:
-#   scripts/dev.sh rapidpatch bash /workspace/scripts/smoke_rapidpatch.sh
+#   scripts/dev.sh rapidpatch bash /workspace/baselines/rapidpatch/smoke.sh
 #  1. QEMU demo (Docker/docker-qemu.md): build the STM32-P103 firmware with test_rapidpatch.sh
 #     and drive the CLI: run 5 (vulnerable), run 6 (load CVE-2020-10062 patch), run 5 (fixed),
 #     run 7 (CVE-2020-17445 unbounded-loop patch). Commands are typed one char at a time:

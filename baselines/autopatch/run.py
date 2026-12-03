@@ -10,7 +10,7 @@ pass time (median and mean of N runs of -time-passes, 0.1 ms resolution as in th
 the trigger trampoline (from the traced copy of the pass, trace_pass/), and the .o size
 compiled exactly as analysis.sh does (armv7e-m / cortex-m4 / -Os).
 
-Writes results/b1/autopatch_repro.{csv,json} and results/b1/autopatch_extras.json (10021
+Writes results/autopatch_repro.{csv,json} and results/autopatch_extras.json (10021
 hand-edit, 10062 second hotpatch, PCEvaluation with a regenerated hotpatch).
 Needs trace_pass/LLVMAutoPatchSecondTrace.so (bash trace_pass/build.sh).
 Generated files go to out/ (git-ignored). Run: python -I run.py [N]   (N timing repeats, default 30)
@@ -37,7 +37,7 @@ FIRST = f'{LIB}/LLVMAutoPatchFirst.so'
 SECOND = f'{LIB}/LLVMAutoPatchSecond.so'
 TRACE = f'{HERE}/trace_pass/LLVMAutoPatchSecondTrace.so'
 OUT = f'{HERE}/out'
-RES = f'{HERE}/../../results/b1'
+RES = f'{HERE}/results'
 N = int(sys.argv[1]) if len(sys.argv) > 1 else 30
 ARM = ['--target=arm-none-eabi', '-march=armv7e-m', '-mcpu=cortex-m4']   # analysis.sh
 
@@ -208,7 +208,7 @@ def main():
 
 
 def summary(results):
-    """Aggregates vs. the paper's Table 4 and text (written to results/b1/autopatch_summary.json)."""
+    """Aggregates vs. the paper's Table 4 and text (written to results/autopatch_summary.json)."""
     ex = json.load(open(f'{RES}/autopatch_extras.json'))
     n = len(results)
     p = [r['paper'] for r in results]

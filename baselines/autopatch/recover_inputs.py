@@ -14,7 +14,7 @@ the shipped -inst.ll against an is-patched=false run (see EXPERIMENT_LOG.md);
 they are checked here too: FirstPass(shipped patchedFunc.ll, inputs) must equal
 the shipped patchedFunc-inst.ll.
 
-Writes results/b1/recovered_inputs.json. Run: python -I recover_inputs.py
+Writes results/recovered_inputs.json. Run: python -I recover_inputs.py
 """
 import concurrent.futures as cf
 import json
@@ -31,7 +31,7 @@ AP = '/opt/AutoPatch'
 DATASET = f'{AP}/Testcases/CVE Dataset'
 RESULTS = f'{AP}/Testcases/Results'
 LIB = os.environ['LLVM_BUILD_DIR'] + '/lib'
-OUT = os.path.join(os.path.dirname(__file__), '../../results/b1/recovered_inputs.json')
+OUT = os.path.join(os.path.dirname(__file__), 'results/recovered_inputs.json')
 
 # FirstPass inputs (shipped-source line numbers) recovered from the -inst.ll diff.
 FIRST_PASS = {

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run the ExtractFix demo exactly as in https://extractfix.github.io/demo.pdf.
 # Runs INSIDE the extractfix container:
-#   scripts/dev.sh extractfix bash /workspace/scripts/smoke_extractfix.sh
+#   scripts/dev.sh extractfix bash /workspace/baselines/extractfix/smoke.sh
 # Expected patch (from the PDF), demo/libtiff-5321:
 #   992c994
 #   <    for (s = 0; s < spp; s++)
