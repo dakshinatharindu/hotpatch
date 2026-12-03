@@ -38,3 +38,16 @@ services:
     stdin_open: true
     tty: true
     command: /bin/bash
+
+  rapidpatch:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: rapidpatch
+    image: hotpatch-rapidpatch:latest
+    profiles: [rapidpatch]
+    volumes:
+      - ..:/workspace
+    stdin_open: true
+    tty: true
+    command: /bin/bash

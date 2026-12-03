@@ -122,3 +122,39 @@ untouched; whole pipeline reruns in ~25 s):
 - AutoPatch does not solve value binding (positional r0–r3). That is our -Os open question.
 
 **Next step**: B2, reproduce ExtractFix's demo results (image `extractfix`). Then E1.
+
+## 2026-12-03 — RapidPatch baseline in the container
+
+**What ran**
+- Cloned RapidPatch into `third_party/RapidPatch` (ArtifactEvaluation branch `2c4fdde`,
+  submodules Runtime `bcde147`, Toolchain `32e35d5`, VulDevices `ca89a97`). `master` holds only
+  a README.
+- Added the `rapidpatch` target (authors' image `cbackyx/rapidpatch-ae:v2`, Ubuntu 20.04,
+  created 2021-11-15, plus clang-10 and the Toolchain's Python deps).
+- `scripts/smoke_rapidpatch.sh`, both parts pass:
+  - QEMU demo (STM32-P103, fixed patch point): `run 5` prints "length is -1 … still
+    vulnerable". `run 6` loads the CVE-2020-10062 patch. `run 5` then gives `FILTER_DROP` and
+    "fixed". `run 7` (CVE-2020-17445, unbounded-loop patch) gives `FILTER_DROP`.
+  - eBPF Toolchain: `gen` reproduces the shipped `test1/2/3.bin` byte-for-byte. `verify` calls
+    test1/test3 filter patches and test2 "not a filter-patch" (it writes memory, as the README
+    says).
+
+**Surprises**
+- With LLVM 22, the Toolchain emits BPF v3 opcodes that its own disassembler reports as
+  "unknown instruction 0x56". Pinning clang 10 fixed it (DECISIONS.md).
+- `test_cve1.bin` and `test_cve2.bin` cannot be reproduced with either Toolchain version
+  (448/256 bytes vs 720/280 shipped). Their `.json` install address for test_cve1 matches
+  (`0x080079d0`); test_cve2's does not (`symbol.map` changed after the shipped file was made).
+  The shipped JSON uses Windows paths, so the authors built on Windows.
+- At the AE-branch head, `VulDevices/qemu-stm32-p103/CMakeLists.txt` sets
+  `TOOLCHAIN_PREFIX /Applications/ARM/` (macOS), so a fresh build from that commit would need an
+  override. The image's older commit sets `/work/gcc-arm-…` and builds.
+- RapidPatch's code mentions only 8 CVE IDs (CVE-2018-9989; CVE-2020-10021/10023/10062/10063/
+  10070/10071/17445). Only 10062 and 17445 have runnable ports (QEMU + Toolchain examples);
+  10021/10062/10063 also have nRF52840 prebuilt Zephyr images. The paper's larger CVE table is
+  not in the repo as code, which matters for F1.
+- The QEMU UART drops characters typed in a burst. The smoke test types one char per 50 ms.
+
+**Next step**: E1 for the seed CVEs CVE-2020-10062 and CVE-2020-10063. RapidPatch's
+`dummy_cve` port of 10062 and its eBPF filter are a ready reference for the PoC and the
+"official-patch-equivalent" filter.

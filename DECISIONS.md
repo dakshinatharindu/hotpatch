@@ -61,3 +61,20 @@ One line of rationale per choice. Newest at the bottom.
   0.1 ms, like the paper's numbers. Process time (what analysis.sh prints) is not comparable.
 - **IR lines = instruction lines in all function bodies of the hotpatch.** Our reading of the
   paper's column; it matches 5/13 shipped files exactly, so treat comparisons as approximate.
+
+## Environment, RapidPatch (2026-12-03)
+
+- **Baseline images pinned by digest.** `extractfix:demo@sha256:818afbd…` and
+  `rapidpatch-ae:v2@sha256:7525d25…`, because tags on personal Docker Hub accounts can move.
+- **RapidPatch = the authors' AE image plus one layer on top.** Their Dockerfile no longer
+  reproduces it (it clones `master --recursive`, and master now has no submodules), and the
+  image's `/work` content is exactly what reviewers ran.
+- **The RapidPatch eBPF Toolchain uses clang/llc 10, not LLVM 22.** With clang 10, test1/2/3
+  are byte-identical to the shipped `.bin`. LLVM 22 defaults to BPF `-mcpu=v3`, which emits
+  JMP32 ops (e.g. 0x56) that RapidPatch's disassembler/VM reject. Forcing `-mcpu=v1` on
+  LLVM 22 fixes the opcodes, but the bytes still differ.
+- **Toolchain taken from the AE-branch head (`2c4fdde`, Toolchain `32e35d5`), not the image's
+  `3e1d7d1`.** The newer one has the SFI post-process pass and reproduces all three shipped
+  test binaries. The old one does not reproduce test1 or test3.
+- **RapidPatch Python deps live only in the `rapidpatch` image,** not in `/opt/venv`. Its code is
+  untrusted and only needed there.

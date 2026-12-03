@@ -10,6 +10,7 @@
 #   dev         llvm13 + LLVM 22 (our passes, sanitizers) + KLEE 3.1 (built on LLVM 13) + Z3
 #               + Python venv (angr, z3, ...) + ARM tools + Claude Code
 #   extractfix  ExtractFix authors' demo image, unchanged (https://extractfix.github.io/demo.pdf)
+#   rapidpatch  RapidPatch authors' AE image (QEMU demo) + clang-10 for their eBPF Toolchain
 #
 # Build through scripts/dev.sh (it passes the host UID/GID). See docker/README.md.
 
@@ -169,4 +170,29 @@ CMD ["bash"]
 
 ############################################################################################
 # ExtractFix: the authors' demo image as-is (reference baseline only, no public source).
-FROM gaoxiang9430/extractfix:demo AS extractfix
+# Pinned by digest (tag `demo`, image created 2020-04-04).
+FROM gaoxiang9430/extractfix:demo@sha256:818afbd2cff3bbc1432e8eb9fe6ab4ab5e2db4961f515e98e02d23c8f0c2abbc AS extractfix
+
+############################################################################################
+# RapidPatch: the authors' artifact-evaluation image (Docker/docker-qemu.md), pinned by digest
+# (tag `v2`, created 2021-11-15). Untouched inside: /work/RapidPatch @ 1f1ef62 (QEMU demo),
+# GNU Arm 9-2020-q2, qemu_stm32 v0.1.3. Their Dockerfile can no longer rebuild it (it clones
+# `master --recursive`, which now has no submodules), so we layer on top instead:
+#  - clang/llc 10 (focal default) for the eBPF patch generator. With it, Toolchain output is
+#    byte-identical to the shipped test1/2/3 .bin files. LLVM >= 20 defaults BPF to
+#    -mcpu=v3, which emits JMP32 ops that RapidPatch's disassembler/VM reject.
+#  - the Toolchain's requirements.txt
+#  - /opt/RapidPatch: ArtifactEvaluation branch HEAD (2c4fdde) + submodules, whose Toolchain
+#    (32e35d5) is newer than the image's (3e1d7d1) and has the SFI post-process pass.
+FROM cbackyx/rapidpatch-ae:v2@sha256:7525d250b1a193b1be06b66f00bd635f15751fc8b788932dd30dbad960569380 AS rapidpatch
+ARG RAPIDPATCH_COMMIT=2c4fddeb5b8ccc20226a61422448243ac065775f
+ENV DEBIAN_FRONTEND=noninteractive
+RUN printf 'Acquire::Retries "5";\nAcquire::http::Timeout "60";\n' > /etc/apt/apt.conf.d/80retries \
+    && apt-get update && apt-get install -y --no-install-recommends clang llvm python3-pip git ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+RUN pip3 install --no-cache-dir "pyserial~=3.5" "PyYAML~=6.0" "parcon~=0.1.25" "pyelftools~=0.26"
+RUN git init -q /opt/RapidPatch && cd /opt/RapidPatch \
+    && git remote add origin https://github.com/IoTAccessControl/RapidPatch.git \
+    && git fetch -q --depth 1 origin ${RAPIDPATCH_COMMIT} && git checkout -q FETCH_HEAD \
+    && git submodule update -q --init --recursive --depth 1
+WORKDIR /work

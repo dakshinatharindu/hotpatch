@@ -64,6 +64,26 @@ scripts/dev.sh extractfix bash /workspace/scripts/smoke_extractfix.sh   # libtif
 
 The ExtractFix container runs as root, so files it writes into `/workspace` are root-owned.
 
+RapidPatch (target `rapidpatch`: the authors' AE image `cbackyx/rapidpatch-ae:v2`, plus
+clang-10 and the Toolchain's Python packages):
+
+```sh
+scripts/dev.sh rapidpatch bash /workspace/scripts/smoke_rapidpatch.sh   # QEMU demo + eBPF toolchain
+scripts/dev.sh rapidpatch            # interactive; then: source test_rapidpatch.sh
+                                     # at the "$" prompt: run 5, run 6, run 5, run 7; Ctrl-A x quits
+```
+
+| Thing | Location in the `rapidpatch` container |
+|---|---|
+| QEMU demo source (as reviewed in 2021) | `/work/RapidPatch` @ `1f1ef62`, built by `/work/test_rapidpatch.sh` |
+| GNU Arm 9-2020-q2, qemu_stm32 v0.1.3 | `/work/...` (on PATH) |
+| eBPF Toolchain, AE-branch head | `/opt/RapidPatch/Toolchain` @ `32e35d5`; run `python3 main.py gen/verify ...` from that directory |
+| BPF compiler | `clang`/`llc` 10 (Ubuntu 20.04). Don't use the dev image's LLVM 22: it defaults to BPF v3, which RapidPatch's VM can't run |
+
+Run the Toolchain from a copy of the full tree: its configs reference `../VulDevices/...`.
+Interactively, the UART drops characters that arrive in a burst, so pasting fails. Type the
+commands.
+
 ## Environment check (E0)
 
 ```sh
