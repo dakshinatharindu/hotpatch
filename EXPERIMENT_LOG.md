@@ -188,3 +188,37 @@ untouched; whole pipeline reruns in ~25 s):
   log entries keep their original paths, which are valid at that tag.
 - Nothing was re-run after the move; `py_compile` and `bash -n` pass, and the scripts' relative
   paths resolve.
+
+## 2026-12-03 — T1.1: seed CVEs as benchmark entries (E1)
+
+**What ran**
+- Resolved both seeds upstream: CVE-2020-10062 fix `1ad165a62d20` (PR 23821, v2.3.0),
+  CVE-2020-10063 fix `e6204a982ec7` (PR 24435, v2.3.0). Fetched the needed files at the fix
+  commit and its parent into `third_party/zephyr-files/` (git-ignored).
+- Extracted `vuln.c`/`fixed.c` (functions verbatim, logging stubbed) + host `harness.c` for
+  `benchmark/CVE-2020-10062/` and `benchmark/CVE-2020-10063/`. PoCs hand-built from the fix,
+  benign inputs from Zephyr's own MQTT/CoAP tests. `experiments/e1_seeds/check.sh` builds and
+  runs everything; results in `results/e1/seed_check.csv`, inventory rows in
+  `results/e1/inventory.csv`.
+
+**Result** — both PASS (vuln breaks, fixed rejects, benign accepted by both):
+- 10062: `poc/intoverflow_pkt_len.bin` (30 ff ff ff ff 7f) traps UBSan ("left shift of 127 by
+  28 places") at the decoder; upstream vector `corrupted_pkt_len.bin` is caught differentially
+  (vuln accepts len=0x1FFFFFFF, fixed -EINVAL). Crash-free condition: ≤4 length bytes AND
+  length ≤ MQTT_MAX_PAYLOAD_SIZE.
+- 10063: `poc/opt_delta_overflow.bin` traps at `*opt_delta += delta` (65535+65535→u16 wrap),
+  fixed -EINVAL. Crash-free condition: no u16 overflow of opt_len/opt_delta/pos.
+
+**Surprises**
+- The two seeds need *different* sanitizer configs (recorded per entry in `build.flags`):
+  10062 needs `unsigned-shift-base`; 10063's `u16 += u16` wrap is invisible to plain
+  ASan/UBSan and only caught by `-fsanitize=integer`'s implicit-conversion check (and that
+  check skips some compound assignments). An honest negative for F1/F4 and input to T2.1 triage.
+- 10062's actual memory corruption does NOT reproduce on 64-bit (pointer-wrap in
+  `mqtt_read_message_chunk` needs 32-bit; Muench et al.). We trap the root-cause integer
+  overflow at the decoder instead. Downstream write is Phase 2 / board work.
+- zsh quirk: a shell var named `path` aliases `$PATH`; the safety check also blocks `rm` inside
+  `bash -c`. Fetch helper rewritten to a scratch script with download-to-temp-then-move.
+
+**Next step**: T1.2 (work the seeds by hand: condition, patch points, filters, DROP side
+effects), or T1.3 (inventory) — user picks.

@@ -21,7 +21,7 @@ swap them if you like.
 
 | ID | Task | Feeds | Size | Status |
 |---|---|---|---|---|
-| T1.1 | Seed CVEs as benchmark entries | E1 | M | todo |
+| T1.1 | Seed CVEs as benchmark entries | E1 | M | done (2026-12-03) |
 | T1.2 | The seeds by hand: condition, patch points, filters, DROP side effects | E3 manual, E4 | M | todo |
 | T1.3 | CVE inventory | E1, F1 | L | todo |
 | T1.4 | Hardware-dependence classification | E5, G3 | L | todo |
@@ -224,3 +224,6 @@ Order and scope are set in T1.12.
 ## Changes
 
 - 2026-12-03: first version.
+- 2026-12-03: T1.1 done. Both seeds build and pass check.sh. Finding: seeds need different
+  sanitizer flags (per-entry build.flags); 10063's u16 wrap needs -fsanitize=integer. 10062
+  memory corruption needs 32-bit (noted for Phase 2). third_party/zephyr-files is git-ignored.

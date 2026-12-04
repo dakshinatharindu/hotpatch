@@ -1,0 +1,17 @@
+cve,build,input,kind,exit_code
+CVE-2020-10062,vuln,corrupted_pkt_len.bin,poc,0
+CVE-2020-10062,vuln,intoverflow_pkt_len.bin,poc,1
+CVE-2020-10062,vuln,max_pkt_len.bin,benign,0
+CVE-2020-10062,vuln,small_publish.bin,benign,0
+CVE-2020-10062,vuln,two_byte_len.bin,benign,0
+CVE-2020-10062,fixed,corrupted_pkt_len.bin,poc,2
+CVE-2020-10062,fixed,intoverflow_pkt_len.bin,poc,2
+CVE-2020-10062,fixed,max_pkt_len.bin,benign,0
+CVE-2020-10062,fixed,small_publish.bin,benign,0
+CVE-2020-10062,fixed,two_byte_len.bin,benign,0
+CVE-2020-10063,vuln,opt_delta_overflow.bin,poc,1
+CVE-2020-10063,vuln,empty_pdu.bin,benign,0
+CVE-2020-10063,vuln,simple_pdu.bin,benign,0
+CVE-2020-10063,fixed,opt_delta_overflow.bin,poc,2
+CVE-2020-10063,fixed,empty_pdu.bin,benign,0
+CVE-2020-10063,fixed,simple_pdu.bin,benign,0
