@@ -105,3 +105,18 @@ One line of rationale per choice. Newest at the bottom.
   the `experiments/bN_*/` + `results/bN/` layout above: `experiments/` and `results/` now hold only
   our own E-numbered work. The tag `baseline-repro-2026-12` (commit `3ecac8e`) keeps the old layout
   that earlier log entries refer to.
+
+## By-hand filter ABI for E3 (2026-12-04, T1.2)
+
+- The manual E3 filters use the PASS/DROP/REDIRECT contract from RapidPatch's eBPF
+  `ebpf_helper.h` (`set_return(op, rc)`), so by-hand and future generated filters
+  share one ABI and are directly comparable. Rationale: RapidPatch's VM is the one
+  AutoPatch reuses; matching it now avoids a translation step later.
+- Filters are tested in front of the **unmodified** `vuln.c` (benchmark code stays
+  verbatim). The filter reads a copy of the live values; on PASS the real function
+  runs, on DROP it does not. Rationale: keeps the benchmark as data and makes the
+  test a faithful model of a deployed trampoline.
+- Interior patch points (loop header / after-call) are described and reasoned in
+  the json, but run only via their lifted whole-input closure until the T1.7
+  patch-point pass can instrument them directly. Rationale: avoid hand-editing
+  vuln.c just to place a trampoline.

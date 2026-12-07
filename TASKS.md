@@ -22,8 +22,8 @@ swap them if you like.
 | ID | Task | Feeds | Size | Status |
 |---|---|---|---|---|
 | T1.1 | Seed CVEs as benchmark entries | E1 | M | done (2026-12-03) |
-| T1.2 | The seeds by hand: condition, patch points, filters, DROP side effects | E3 manual, E4 | M | todo |
-| T1.3 | CVE inventory | E1, F1 | L | todo |
+| T1.2 | The seeds by hand: condition, patch points, filters, DROP side effects | E3 manual, E4 | M | done (2026-12-04) |
+| T1.3 | CVE inventory | E1, F1 | L | done (2026-12-04); RapidPatch-62 table deferred |
 | T1.4 | Hardware-dependence classification | E5, G3 | L | todo |
 | T1.5 ⚠ | Zephyr on `native_sim` in the container | E6 | M | todo |
 | T1.6 | Drop-injection pilot | E6, G2 | L | todo |
@@ -227,3 +227,16 @@ Order and scope are set in T1.12.
 - 2026-12-03: T1.1 done. Both seeds build and pass check.sh. Finding: seeds need different
   sanitizer flags (per-entry build.flags); 10063's u16 wrap needs -fsanitize=integer. 10062
   memory corruption needs 32-bit (noted for Phase 2). third_party/zephyr-files is git-ignored.
+- 2026-12-04: T1.2 done. By-hand filters at AutoPatch-style patch points block both seeds'
+  PoCs and accept benign (results/e3/). Finding: 10062 lifts cleanly to the function-entry
+  patch point (payload cap redundant; matches RapidPatch's expert filter); 10063 has a safe
+  window but the clean filter must sit inside the loop (entry lift = whole-parser replay).
+  RapidPatch has no 10063 filter; AutoPatch's 10063 patchedFunc is an incomplete excerpt.
+- 2026-12-04: T1.3 batch 1 done. inventory.csv now 15 rows (seeds + AutoPatch 13 + RapidPatch
+  MQTT extras 10070/10071); 8/15 verified fix commits, 6/15 a usable PoC source. Finding:
+  10070 is the OOB-write sink of seed 10062 (pairs for a 32-bit crash); 10024 is ARM not ARC.
+- 2026-12-04: T1.3 batch 2 done. inventory.csv -> 64 rows: + Fuzzware 12 & Hoedur 38
+  (reproducer-backed, via GitHub API, no clone) + 11 curated Zephyr net/parser candidates.
+  Full ~85-CVE Zephyr pool enumerated in zephyr_advisories_2017-2025.md; fuzzing sets in
+  fuzzing_artifacts.md. F1: only ready crash inputs are the 24 Fuzzware/Hoedur .bin
+  reproducers. RapidPatch-62 is paper-only -> deferred (fetch PDF table on request).

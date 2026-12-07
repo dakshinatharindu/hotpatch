@@ -1,3 +1,65 @@
 cve,project,component,bug_class,vuln_commit,fix_commit,fix_release,poc_source,poc_format,crash_signal,in_sets,status,notes
 CVE-2020-10062,zephyr,subsys/net/lib/mqtt,CWE-193/190 off-by-one->int overflow,70e2836f589c,1ad165a62d20,v2.3.0,hand-built-from-fix,raw-bytes,ubsan-shift + differential,"autopatch,rapidpatch,seed",complete,5th length byte shifted by 28; mem-corruption needs 32-bit (Muench)
 CVE-2020-10063,zephyr,subsys/net/lib/coap,CWE-190 integer overflow,49e4f754b4db,e6204a982ec7,v2.3.0,hand-built-from-fix,raw-bytes,ubsan-integer (implicit-conv),"autopatch,rapidpatch,symdiff,seed",complete,silent u16 wrap; no plain-ASan/UBSan signal; DoS only in full stack
+CVE-2017-2784,mbedtls,library/ecp.c (secp224k1 via x509 key parse),CWE-590/763 free of stack ptr (UAF),unknown,unknown,1.3.19/2.1.7/2.4.2,TALOS-2017-0274 crafted-x509 (not packaged),x509-cert,unknown,autopatch,partial,"mbed TLS advisory 2017-01; AutoPatch excerpt is a stub; fix commit unresolved"
+CVE-2018-16524,freertos-plus-tcp,prvCheckOptions (TCP options parse),CWE-125 OOB read / info disclosure,unknown,unknown,Amazon FreeRTOS v1.3.2,none-found,none,unknown,autopatch,partial,"Zimperium zLabs 2018; fix commit unresolved"
+CVE-2018-16528_1,freertos (secure sockets),prvSetupConnection (part 1/2),mbedTLS context corruption -> RCE,unknown,unknown,Amazon FreeRTOS v1.3.2,none-found,none,unknown,autopatch,partial,"AutoPatch splits into 2 parts; component disputed (FreeRTOS+TCP vs Secure Sockets)"
+CVE-2018-16528_2,freertos (secure sockets),prvSetupConnection (part 2/2),mbedTLS context corruption -> RCE,unknown,unknown,Amazon FreeRTOS v1.3.2,none-found,none,unknown,autopatch,partial,"see 16528_1"
+CVE-2018-16603,freertos-plus-tcp,prvCheckOptions / IP packet parse,CWE-125 OOB read / info leak,unknown,unknown,Amazon FreeRTOS v1.3.2,none-found,none,unknown,autopatch,partial,"Zimperium zLabs 2018; fix commit unresolved"
+CVE-2020-10021,zephyr,subsys/usb mass_storage (memoryWrite),CWE-787 OOB write (unaligned),unknown,2ba886a1c44a,"v1.14.2,v2.2.0",rapidpatch demo (USB MSC app),usb/scsi-bytes,unknown,"autopatch,rapidpatch",partial,"fix PR#23240 (PR-branch sha; +57d1118 LBA check); ZEPSEC-26"
+CVE-2020-10023,zephyr,subsys/shell shell_spaces_trim,CWE-120 buffer overflow,unknown,1c181ae51bb1,"v1.14.2,v2.2.0",none-found,none,unknown,"autopatch,rapidpatch",partial,"fix PR#23304 (v2.2.0) / #23646 abba6d77 (v1.14.2); ZEPSEC-29; one-var change"
+CVE-2020-10024,zephyr,arch/arm/aarch32 userspace (syscall ID validation),CWE-697 signed compare -> improper access,unknown,c64bd9f179ab,"v1.14.2,v2.2.0",none-found,none,unknown,autopatch,partial,"fix PR#23323; ZEPSEC-30; ARM not ARC; AutoPatch excerpt=do_syscall"
+CVE-2020-10028,zephyr,drivers/gpio + drivers/kscan (syscall arg validation),CWE-20 missing arg validation,unknown,ed74a4a7b37c,"v1.14.2,v2.2.0",none-found,none,unknown,autopatch,partial,"fix PR#23308 (gpio ed74a4a / kscan 0401a29); ZEPSEC-32; AutoPatch excerpt=z_vrfy_kscan_enable_callback"
+CVE-2020-17443,picotcp,pico_icmp6.c pico_icmp6_send_echoreply,CWE-125 OOB read (echo req <8B),unknown,unknown,unconfirmed,none-found,none,unknown,autopatch,partial,"AMNESIA:33; CISA ICSA-20-343-01; picoTCP 1.7.0; fix commit unresolved"
+CVE-2020-17445,picotcp,pico_ipv6 destopt processing,CWE-835 infinite loop / OOB (no destopt len check),unknown,unknown,unconfirmed,rapidpatch demo (destopt trigger),raw-bytes,unknown,"autopatch,rapidpatch",partial,"AMNESIA:33; RapidPatch test_cve2.c eBPF filter; fix commit unresolved"
+CVE-2020-10070,zephyr,subsys/net/lib/mqtt/mqtt_rx.c mqtt_read_message_chunk,CWE-787 OOB write (buffer bounds),unknown,0b39cbf3c01d,v2.3.0,planned hand-built-from-fix,raw-bytes,unknown,rapidpatch,partial,"fix PR#23821; DOWNSTREAM SINK of seed 10062 -> pairs for full 32-bit crash; same firmware as 10062/10071"
+CVE-2020-10071,zephyr,subsys/net/lib/mqtt/mqtt_decoder.c publish_decode,CWE-190/20 PUBLISH length validation,unknown,989c4713ba42,v2.3.0,none-found,none,unknown,rapidpatch,partial,"fix PR#23821; same MQTT firmware as 10062/10070"
+CVE-2020-10064,zephyr,net 802.15.4 ieee802154 frame,CWE-191 integer underflow (frame size),unknown,unknown,unknown,hoedur-repro+fuzzware,emulator-input(.bin),unknown,"fuzzware,hoedur,zephyr",partial,Fuzzware/Hoedur reproducer
+CVE-2020-10065,zephyr,bt hci_over_spi,CWE-787 overflow,unknown,unknown,unknown,hoedur-repro+fuzzware,emulator-input(.bin),unknown,"fuzzware,hoedur,zephyr",partial,Fuzzware/Hoedur reproducer
+CVE-2020-10066,zephyr,bt hci_core,error-handling bug,unknown,unknown,unknown,hoedur-repro+fuzzware,emulator-input(.bin),unknown,"fuzzware,hoedur,zephyr",partial,Fuzzware/Hoedur reproducer
+CVE-2020-12140,contiki-ng,ble l2cap,frame-size bug,unknown,unknown,unknown,hoedur-artifact+fuzzware,none(detail-only),unknown,"fuzzware,hoedur",partial,no .bin in Hoedur; Fuzzware bug-details
+CVE-2020-12141,contiki-ng,snmp string decode,CWE-125 OOB read,unknown,unknown,unknown,hoedur-artifact+fuzzware,none(detail-only),unknown,"fuzzware,hoedur",partial,no .bin in Hoedur
+CVE-2021-3319,zephyr,net 802.15.4 ieee802154_validate_frame,CWE-20 addr validation (DoS),unknown,unknown,v2.5.0,hoedur-repro+fuzzware,emulator-input(.bin),unknown,"fuzzware,hoedur,zephyr",partial,PR31908; GHSA-94jg-2p6q-5364
+CVE-2021-3320,zephyr,net 802.15.4 ACK frame,type confusion,unknown,unknown,unknown,hoedur-repro+fuzzware,emulator-input(.bin),unknown,"fuzzware,hoedur,zephyr",partial,PR31908
+CVE-2021-3321,zephyr,net 802.15.4 header size,CWE-191 integer underflow,unknown,unknown,v2.4,hoedur-repro+fuzzware,emulator-input(.bin),unknown,"fuzzware,hoedur,zephyr",partial,PR33453; ZEPSEC-114; close to CoAP-seed flavour
+CVE-2021-3322,zephyr,net 802.15.4 fragment reassembly,single-frag crash (DoS),unknown,unknown,unknown,hoedur-repro+fuzzware,emulator-input(.bin),unknown,"fuzzware,hoedur,zephyr",partial,Fuzzware/Hoedur reproducer
+CVE-2021-3323,zephyr,net 6LoWPAN IPHC uncompress,CWE-191 integer underflow,unknown,unknown,v2.5.0,hoedur-repro+fuzzware,emulator-input(.bin),unknown,"fuzzware,hoedur,zephyr",partial,PR31971; GHSA-89j6-qpxf-pfpc
+CVE-2021-3329,zephyr,bt host HCI buflen handshake,buflen check bug,unknown,unknown,unknown,hoedur-repro+fuzzware,emulator-input(.bin),unknown,"fuzzware,hoedur,zephyr",partial,Fuzzware/Hoedur reproducer
+CVE-2021-3330,zephyr,net 802.15.4 fragment reassembly sorting,reassembly bug,unknown,unknown,unknown,hoedur-repro+fuzzware,emulator-input(.bin),unknown,"fuzzware,hoedur,zephyr",partial,Fuzzware/Hoedur reproducer
+CVE-2022-3806,zephyr,bt hci send_error,CWE-415 double free,unknown,unknown,unknown,hoedur-repro,emulator-input(.bin),unknown,"hoedur,zephyr",partial,Zephyr 2022 page; GHSA-w525-fm68-ppq3
+CVE-2022-39274,loramac-node,ProcessRadioRxDone,CWE-787 payload OOB,unknown,unknown,unknown,hoedur-repro,emulator-input(.bin),unknown,hoedur,partial,LoRaMac-node (not Zephyr)
+CVE-2022-41873,zephyr,bt_l2cap_cid,CWE-197/787 integer truncation OOB,unknown,unknown,unknown,hoedur-repro,emulator-input(.bin),unknown,hoedur,partial,Hoedur reproducer; close to CoAP-seed flavour
+CVE-2022-41972,zephyr,bt_l2cap credit,CWE-476 missing null check,unknown,unknown,unknown,hoedur-repro,emulator-input(.bin),unknown,hoedur,partial,Hoedur reproducer
+CVE-2023-0359,verify,ipv6 handle_ra_input,CWE-476 null-ptr,unknown,unknown,unknown,hoedur-artifact,none(detail-only),unknown,hoedur,partial,project verify (handle_ra_input)
+CVE-2023-0397,zephyr,bt hci le_read_buffer_size,DoS invalid init,unknown,unknown,v3.3.0,hoedur-artifact,none(detail-only),unknown,"hoedur,zephyr",partial,PR54905; GHSA-wc2h-h868-q7hj
+CVE-2023-1422,zephyr,bt hci sent_cmd,CWE-362 shared-ref race,unknown,unknown,unknown,hoedur-artifact,none(detail-only),unknown,hoedur,partial,Hoedur detail .md
+CVE-2023-1423,zephyr,bt hci isr,CWE-476 invalid alloc null-ptr,unknown,unknown,unknown,hoedur-artifact,none(detail-only),unknown,hoedur,partial,Hoedur detail .md
+CVE-2023-1901,zephyr,bt hci send_sync,CWE-416 dangling semaphore reuse,unknown,unknown,v3.4.0,hoedur-artifact,none(detail-only),unknown,"hoedur,zephyr",partial,PR56709
+CVE-2023-1902,zephyr,bt hci connection creation,CWE-416 dangling state reuse,unknown,unknown,v3.4.0,hoedur-artifact,none(detail-only),unknown,"hoedur,zephyr",partial,PR56709
+CVE-2023-23609,zephyr,bt_l2cap_sdu_length,CWE-787 OOB,unknown,unknown,unknown,hoedur-artifact,none(detail-only),unknown,hoedur,partial,Hoedur detail .md
+CVE-2023-24817,verify,unknown,unknown,unknown,unknown,unknown,hoedur-repro,emulator-input(.bin),unknown,hoedur,partial,"Hoedur reproducer; CVE-2023-248xx family, verify"
+CVE-2023-24818,verify,unknown,unknown,unknown,unknown,unknown,hoedur-repro,emulator-input(.bin),unknown,hoedur,partial,"Hoedur reproducer; 248xx family, verify"
+CVE-2023-24819,verify,unknown,unknown,unknown,unknown,unknown,hoedur-repro,emulator-input(.bin),unknown,hoedur,partial,"Hoedur reproducer; 248xx family, verify"
+CVE-2023-24820,verify,unknown,unknown,unknown,unknown,unknown,hoedur-repro,emulator-input(.bin),unknown,hoedur,partial,"Hoedur reproducer; 248xx family, verify"
+CVE-2023-24821,verify,unknown,unknown,unknown,unknown,unknown,hoedur-repro,emulator-input(.bin),unknown,hoedur,partial,"Hoedur reproducer; 248xx family, verify"
+CVE-2023-24822,verify,unknown,unknown,unknown,unknown,unknown,hoedur-repro,emulator-input(.bin),unknown,hoedur,partial,"Hoedur reproducer; 248xx family, verify"
+CVE-2023-24823,verify,unknown,unknown,unknown,unknown,unknown,hoedur-repro,emulator-input(.bin),unknown,hoedur,partial,"Hoedur reproducer; 248xx family, verify"
+CVE-2023-24825,verify,unknown,unknown,unknown,unknown,unknown,hoedur-repro,emulator-input(.bin),unknown,hoedur,partial,"Hoedur reproducer; 248xx family, verify"
+CVE-2023-24826,verify,unknown,unknown,unknown,unknown,unknown,hoedur-repro,emulator-input(.bin),unknown,hoedur,partial,"Hoedur reproducer; 248xx family, verify"
+CVE-2023-28116,verify,unknown,unknown,unknown,unknown,unknown,hoedur-artifact,none(detail-only),unknown,hoedur,partial,Hoedur detail .md; verify
+CVE-2023-29001,verify,unknown,unknown,unknown,unknown,unknown,hoedur-artifact,none(detail-only),unknown,hoedur,partial,Hoedur detail .md; verify
+CVE-2023-31129,verify,unknown,unknown,unknown,unknown,unknown,hoedur-repro,emulator-input(.bin),unknown,hoedur,partial,Hoedur reproducer; verify
+CVE-2023-33973,verify,unknown,unknown,unknown,unknown,unknown,hoedur-artifact,none(detail-only),unknown,hoedur,partial,Hoedur detail .md; verify
+CVE-2023-33974,verify,unknown,unknown,unknown,unknown,unknown,hoedur-artifact,none(detail-only),unknown,hoedur,partial,Hoedur detail .md; verify
+CVE-2023-33975,verify,unknown,unknown,unknown,unknown,unknown,hoedur-artifact,none(detail-only),unknown,hoedur,partial,Hoedur detail .md; verify
+CVE-2017-14199,zephyr,net getaddrinfo(),CWE-120 buffer overflow,unknown,unknown,v1.11.0,planned hand-built-from-fix,none,unknown,zephyr,partial,PR6158; ZEPSEC-12; classic parser
+CVE-2022-1841,zephyr,net tcp_flags,CWE-787 OOB write,unknown,unknown,v3.1.0,planned hand-built-from-fix,none,unknown,zephyr,partial,PR45796; GHSA-5c3j-p8cr-2pgh
+CVE-2023-7060,zephyr,net IP packet handling,CWE-20 missing security control,unknown,unknown,v3.6.0,planned hand-built-from-fix,none,unknown,zephyr,partial,PR66645
+CVE-2024-3077,zephyr,bt gatt_find_info_rsp,CWE-191 integer underflow,unknown,unknown,v3.7.0,planned hand-built-from-fix,none,unknown,zephyr,partial,PR69396; malformed GATT
+CVE-2024-10395,zephyr,net http_server,CWE-125 buffer under-read,unknown,unknown,v4.0.0,planned hand-built-from-fix,none,unknown,zephyr,partial,PR80396
+CVE-2025-1673,zephyr,net dns_validate_msg,CWE-125 OOB read,unknown,unknown,v4.1.0,planned hand-built-from-fix,none,unknown,zephyr,partial,PR82072; DNS parser cluster
+CVE-2025-1674,zephyr,net DNS answer unpack,CWE-125 OOB read,unknown,unknown,v4.1.0,planned hand-built-from-fix,none,unknown,zephyr,partial,PR82072
+CVE-2025-1675,zephyr,net dns_copy_qname,CWE-125 OOB (memcpy),unknown,unknown,v4.1.0,planned hand-built-from-fix,none,unknown,zephyr,partial,PR82072
+CVE-2025-2962,zephyr,net dns_copy_qname,CWE-835 infinite loop DoS,unknown,unknown,v4.2.0,planned hand-built-from-fix,none,unknown,zephyr,partial,PR87753; mirrors CoAP-seed DoS
+CVE-2025-12035,zephyr,bt_br_acl_recv L2CAP,CWE-190 integer overflow,unknown,unknown,v4.3.0,planned hand-built-from-fix,none,unknown,zephyr,partial,PR97370; mirrors CoAP-seed int-overflow
+CVE-2025-12899,zephyr,net icmp IPv4,CWE-125 OOB read,unknown,unknown,v4.3.0,planned hand-built-from-fix,none,unknown,zephyr,partial,PR98780

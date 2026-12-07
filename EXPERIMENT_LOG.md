@@ -222,3 +222,104 @@ untouched; whole pipeline reruns in ~25 s):
 
 **Next step**: T1.2 (work the seeds by hand: condition, patch points, filters, DROP side
 effects), or T1.3 (inventory) — user picks.
+
+## 2026-12-04 — T1.2: the seeds by hand (E3 manual, first look at E4)
+
+**Ran.** `experiments/e3_seeds/check_filters.sh` — by-hand filter hotpatches at
+AutoPatch-style patch points, each run in front of the unmodified `vuln.c` under
+its sanitizers. Results in `results/e3/{filter_check.csv, CVE-2020-10062.json,
+CVE-2020-10063.json}`; walk-throughs appended to both `notes.md`.
+
+**Result.** All three filters good — every PoC DROPped, every benign PASSed and
+then accepted:
+- 10062 `full` and `bytecount`: 2/2 PoC dropped, 3/3 benign accepted (identical).
+- 10063 `full`: 1/1 PoC dropped, 2/2 benign accepted.
+
+**Findings.**
+- 10062: crash-free condition reduces to "<= 4 length bytes"; the official fix's
+  payload cap is redundant here (4-byte max == MQTT_MAX_PAYLOAD_SIZE). Clean lift
+  to the function-entry patch point; matches RapidPatch's expert eBPF filter
+  (ours additionally bounds reads against buf->end). A patch point at the loop
+  *exit* (PP4) cannot block the trapping PoC — the overflow precedes it.
+- 10063: a safe window exists, but the condition is over mid-loop sums. Lifted to
+  function entry it becomes a whole-parser replay (loops + calls — F3 blockers);
+  the small clean filter lives *inside the loop*, where the official fix put its
+  checks. Motivates interior trampolines, not entry filters.
+- RapidPatch ships an expert filter for 10062 but only a *trigger* for 10063.
+  AutoPatch's 10063 patchedFunc.c is an incomplete excerpt (confirms the
+  excerpt-only caveat in CLAUDE.md). DROP is side-effect-safe for both (pure
+  decoders/parsers, caller drops the packet on error).
+
+**Surprise.** The two seeds split cleanly into the two halves of the thesis: 10062
+= clean entry-level lift; 10063 = safe window but interior patch point needed.
+
+**Next.** T1.3 (CVE inventory) or T1.7 (patch-point pass; would let PP3 loop-header
+filters run directly instead of via their lifted closure).
+
+## 2026-12-04 — T1.3: CVE inventory, batch 1 (E1, F1)
+
+**Ran.** Assembled the candidate-CVE inventory from the local artifacts +
+upstream verification. `experiments/e1_inventory/{collect_candidates.sh,
+sources.md,README.md}`; 13 new rows appended to `results/e1/inventory.csv`
+(15 total). Fix PRs resolved to commits with `gh api`.
+
+**Result.** 15 rows: 2 seeds (complete) + AutoPatch's 13 + RapidPatch's two MQTT
+extras (10070, 10071). Projects: zephyr 8, FreeRTOS+TCP/Secure-Sockets 4,
+picoTCP 2, mbed TLS 1. 8/15 have a verified fix commit; 6/15 have a usable PoC
+source; 13 in the AutoPatch set, 7 in the RapidPatch set (artifact-confirmed).
+
+**Findings.**
+- CVE-2020-10070 (`mqtt_read_message_chunk`) is the **downstream OOB-write sink
+  of seed 10062** — same PR #23821. Pairing 10062+10070 should reproduce the full
+  memory corruption on a 32-bit/board build (the Muench gap noted in T1.1). 10071
+  (`publish_decode`) is the same MQTT firmware. Both are strong near-term entries.
+- CVE-2020-10024 is **ARM aarch32, not ARC** (corrected from the AutoPatch
+  `do_syscall` excerpt) — commit c64bd9f179ab.
+- Early F1 read: inputs are buildable from the fix for the parser CVEs
+  (MQTT/CoAP), but the syscall/driver CVEs (10024/10028) have no isolated-parser
+  crash signal and likely need the full stack (consistent with the T1.2 10063
+  finding). No CVE here ships a packaged PoC file.
+- AutoPatch's excerpts are confirmed stubs/partial (e.g. 2017-2784 is a bare
+  stub; 10063 is an incomplete fragment per T1.2).
+
+**Pending (batch 2, needs OK on downloads).** RapidPatch's full ~62 (paper table),
+Zephyr advisories 2017-2025 (HTML scrape, cheap), Fuzzware/Hoedur reproducers
+(artifact clones — size-check + ask). Recommended order in sources.md.
+
+**Caveat.** The new fix-commit SHAs are PR-branch commits; Zephyr rebase-merges,
+so the main SHA can differ (as for the seeds). Exact vuln/fix main SHAs are
+resolved when a CVE becomes a benchmark entry (T1.10).
+
+**Next.** Your call on batch 2 scope, or T1.4 (hardware-dependence) / T1.7
+(patch-point pass) which don't depend on a finished inventory.
+
+## 2026-12-04 — T1.3: CVE inventory, batch 2 (E1, F1)
+
+**Ran.** Gathered the remaining candidate sources. Fuzzware/Hoedur CVE lists via
+the GitHub API (no clone). Zephyr advisories 2017-2025 scraped (web). RapidPatch-62
+attempted (paper-only, not resolved). New files
+`experiments/e1_inventory/{zephyr_advisories_2017-2025.md, fuzzing_artifacts.md,
+append_batch2_rows.py}`; sources.md updated.
+
+**Result.** inventory.csv 15 -> **64 rows** (all 13 fields, no dup CVEs). Adds
+Fuzzware 12 + Hoedur 38 (reproducer-backed) + 11 curated Zephyr network/parser
+candidates. The full ~85-CVE Zephyr pool is enumerated in
+zephyr_advisories_2017-2025.md (inventory.csv keeps only candidates with a PoC
+path). Projects: zephyr 38, (verify) 16, FreeRTOS 4, picoTCP 2, contiki-ng 2,
+mbedtls 1, loramac-node 1.
+
+**Findings (F1).**
+- The only ready crash inputs in the whole inventory are the **24 `.bin`
+  reproducers** from Fuzzware/Hoedur (Zephyr 802.15.4 / BT / 6LoWPAN). Everything
+  else is hand-built-from-fix (2 done, 12 planned) or described-only.
+- Closest-to-seed candidates with reproducers: 10064 / 3321 / 3323 (802.15.4 &
+  6LoWPAN integer underflow), 41873 (L2CAP integer truncation) — pull via T1.9/T1.10.
+- Zephyr shows a recent **DNS-parser cluster** (2025-1673/74/75/2962) and an
+  **L2CAP integer-overflow** (2025-12035) that mirror the MQTT/CoAP seeds exactly.
+
+**Open.** RapidPatch's full 62 is paper-only (not in artifact/search); deferred —
+fetch the PDF table on request. All new fix refs are PRs/releases (no SHAs on the
+pages); main SHAs resolved per-entry via gh (as the seeds).
+
+**Next.** T1.3 complete. Options: pick benchmark batches from here (T1.10), run
+T1.9 to pull reproducer bytes, or T1.4 / T1.7.
