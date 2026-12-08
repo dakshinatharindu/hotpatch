@@ -120,3 +120,28 @@ One line of rationale per choice. Newest at the bottom.
   the json, but run only via their lifted whole-input closure until the T1.7
   patch-point pass can instrument them directly. Rationale: avoid hand-editing
   vuln.c just to place a trampoline.
+
+## Hardware-dependence classification for E5 (2026-12-07, T1.4)
+
+- **Label the axes, derive the class.** `labels.csv` records what the fix's check reads
+  (`reads_input`, `hw_value`) and where it runs (`check_context`); `classify.py` applies the
+  TASKS.md rule. Rationale: the rule can be re-run under another reading of G3 without relabelling.
+- **"In a driver" means code that drives a device, not a path under `drivers/`.** The 10028 syscall
+  verifiers live in `drivers/gpio/` but touch no device. Rationale: a path rule would count them as
+  `hw-reg`.
+- **SVC/exception handlers are `exception`, not `isr`.** They read CPU registers only (10024).
+  Rationale: `hw-reg` is about peripheral state.
+- **Platform-dependent context is labelled for the configuration in the evidence** (STM32 USB driver
+  for 10021, H:4 UART HCI for the Hoedur BT CVEs) and the confidence is lowered to medium/low.
+  Rationale: that is the build the CVE was found and reproduced on.
+- **`driver-reported` is a third value of `hw_value`, not a class.** It marks a length or status the
+  driver got from the peripheral for this transfer (frame length, transfer count, send status), read
+  as reported. Reported as a separate G3 reading. Rationale: PAPER_PLAN C1 claims "lengths come from
+  registers or DMA descriptors"; this measures that claim without stretching `hw-reg`.
+- **Rows without an official fix use the reporter's proposed fix or AutoPatch's excerpt**
+  (`fix_kind` proposed / excerpt), counted, and split out in `summary.json`. Rationale: T1.4 needs the
+  check, not the commit; dropping them would hide 10 CVEs.
+- **Shares are per CVE** (63), not per inventory row (64).
+- **Fix references come from NVD, GHSA, Zephyr docs pages and the Fuzzware/Hoedur READMEs**, recorded
+  per CVE in `fix_refs.csv`. The Fuzzware README gives per-CVE commits inside PR 31908. Rationale: no
+  `gh` in the container; every reference has a named source.

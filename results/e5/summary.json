@@ -1,0 +1,128 @@
+{
+  "rows": 64,
+  "cves": 63,
+  "classified_cves": 63,
+  "unclassified_cves": 0,
+  "by_class": {
+    "hw-data": 48,
+    "hw-reg": 7,
+    "sw": 8
+  },
+  "by_project_classified": {
+    "contiki-ng": 8,
+    "freertos (secure sockets)": 1,
+    "freertos-plus-tcp": 2,
+    "loramac-node": 1,
+    "mbedtls": 1,
+    "picotcp": 2,
+    "riot": 12,
+    "zephyr": 36
+  },
+  "G3_threshold_pct": 25,
+  "readings": {
+    "strict_hw_reg (TASKS T1.4: decides G3)": {
+      "n": 7,
+      "of": 63,
+      "pct": 11.1
+    },
+    "hw_reg_predicate_reads_mmio_only": {
+      "n": 0,
+      "of": 63,
+      "pct": 0.0
+    },
+    "hw_reg_or_driver_reported_value": {
+      "n": 13,
+      "of": 63,
+      "pct": 20.6
+    },
+    "loose_hw_reg_or_hw_data (PAPER_PLAN wording)": {
+      "n": 55,
+      "of": 63,
+      "pct": 87.3
+    },
+    "sw": {
+      "n": 8,
+      "of": 63,
+      "pct": 12.7
+    }
+  },
+  "strict_hw_reg_high_confidence_only": {
+    "n": 1,
+    "of": 40,
+    "pct": 2.5
+  },
+  "strict_hw_reg_official_fixes_only": {
+    "n": 4,
+    "of": 54,
+    "pct": 7.4
+  },
+  "fix_kind": {
+    "excerpt": 5,
+    "official": 54,
+    "proposed": 4
+  },
+  "hw_value": {
+    "driver-reported": 8,
+    "none": 55
+  },
+  "by_class_and_project": {
+    "contiki-ng": {
+      "hw-data": 7,
+      "sw": 1
+    },
+    "freertos (secure sockets)": {
+      "sw": 1
+    },
+    "freertos-plus-tcp": {
+      "hw-data": 2
+    },
+    "loramac-node": {
+      "hw-data": 1
+    },
+    "mbedtls": {
+      "hw-data": 1
+    },
+    "picotcp": {
+      "hw-data": 2
+    },
+    "riot": {
+      "hw-data": 10,
+      "sw": 2
+    },
+    "zephyr": {
+      "hw-data": 25,
+      "hw-reg": 7,
+      "sw": 4
+    }
+  },
+  "hw_reg_reasons": {
+    "isr": 5,
+    "driver": 2
+  },
+  "side_effect_read": {
+    "hw": 7,
+    "none": 54,
+    "sw-stream": 2
+  },
+  "check_context": {
+    "driver": 2,
+    "exception": 1,
+    "isr": 5,
+    "thread": 55
+  },
+  "confidence": {
+    "high": 40,
+    "low": 4,
+    "medium": 19
+  },
+  "hw_reg_cves": [
+    "CVE-2020-10021 (isr)",
+    "CVE-2020-10065 (driver)",
+    "CVE-2022-3806 (driver)",
+    "CVE-2023-1422 (isr)",
+    "CVE-2023-1423 (isr)",
+    "CVE-2023-1901 (isr)",
+    "CVE-2023-1902 (isr)"
+  ],
+  "G3_strict_pass": false
+}

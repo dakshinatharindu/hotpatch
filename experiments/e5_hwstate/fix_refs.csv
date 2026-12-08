@@ -1,0 +1,59 @@
+cve,repo,kind,id,ref_source
+CVE-2020-10062,zephyrproject-rtos/zephyr,commit,1ad165a62d20,inventory.csv (T1.1 benchmark entry)
+CVE-2020-10063,zephyrproject-rtos/zephyr,commit,e6204a982ec7,inventory.csv (T1.1 benchmark entry)
+CVE-2020-10070,zephyrproject-rtos/zephyr,commit,0b39cbf3c01d,NVD Patch ref (PR 23821 commit; PR-branch SHA)
+CVE-2020-10071,zephyrproject-rtos/zephyr,commit,989c4713ba42,NVD Patch ref (PR 23821 commit; PR-branch SHA)
+CVE-2020-10021,zephyrproject-rtos/zephyr,pr,23240,inventory.csv / sources.md
+CVE-2020-10023,zephyrproject-rtos/zephyr,pr,23304,inventory.csv / sources.md
+CVE-2020-10024,zephyrproject-rtos/zephyr,pr,23323,inventory.csv / sources.md
+CVE-2020-10028,zephyrproject-rtos/zephyr,pr,23308,inventory.csv / sources.md
+CVE-2023-0397,zephyrproject-rtos/zephyr,pr,54905,Zephyr 2023 advisory page
+CVE-2023-1901,zephyrproject-rtos/zephyr,pr,56709,Zephyr 2023 advisory page (verified 2026-12-07; GHSA itself lists only a proposed fix)
+CVE-2023-1902,zephyrproject-rtos/zephyr,pr,56709,Zephyr 2023 advisory page (verified 2026-12-07; GHSA itself lists only a proposed fix)
+CVE-2017-14199,zephyrproject-rtos/zephyr,pr,6158,Zephyr 2017 advisory page
+CVE-2022-1841,zephyrproject-rtos/zephyr,pr,45796,Zephyr 2022 advisory page
+CVE-2023-7060,zephyrproject-rtos/zephyr,pr,66645,Zephyr 2023 advisory page
+CVE-2024-3077,zephyrproject-rtos/zephyr,pr,69396,Zephyr 2024 advisory page
+CVE-2024-10395,zephyrproject-rtos/zephyr,pr,80396,Zephyr 2024 advisory page
+CVE-2025-1673,zephyrproject-rtos/zephyr,pr,82072,Zephyr 2025 advisory page
+CVE-2025-1674,zephyrproject-rtos/zephyr,pr,82072,Zephyr 2025 advisory page
+CVE-2025-1675,zephyrproject-rtos/zephyr,pr,82072,Zephyr 2025 advisory page
+CVE-2025-2962,zephyrproject-rtos/zephyr,pr,87753,Zephyr 2025 advisory page
+CVE-2025-12035,zephyrproject-rtos/zephyr,pr,97370,Zephyr 2025 advisory page
+CVE-2025-12899,zephyrproject-rtos/zephyr,pr,98780,Zephyr 2025 advisory page
+CVE-2020-10064,zephyrproject-rtos/zephyr,commit,38970c07abfc,Fuzzware bug-details README (GHSA-3gvq-h42f-v3c7: PR 24971)
+CVE-2020-10065,zephyrproject-rtos/zephyr,pr,41334,GHSA-hg2w-62p6-g67c (Fuzzware README says WONTFIX at the time)
+CVE-2020-10066,zephyrproject-rtos/zephyr,commit,e1dddf7befa7,Fuzzware bug-details README (GHSA-gc66-xfrc-24qr: PR 24902)
+CVE-2021-3319,zephyrproject-rtos/zephyr,commit,6f1ab93c66c5,Fuzzware bug-details README (part of PR 31908)
+CVE-2021-3320,zephyrproject-rtos/zephyr,commit,0ebd30000113,Fuzzware bug-details README (part of PR 31908)
+CVE-2021-3321,zephyrproject-rtos/zephyr,commit,606807940c7e,Fuzzware bug-details README (part of PR 31908; v2.4 backport PR 33453)
+CVE-2021-3322,zephyrproject-rtos/zephyr,commit,2a423bc6d37f,Fuzzware bug-details README (part of PR 31908)
+CVE-2021-3322,zephyrproject-rtos/zephyr,commit,6917d268482a,Fuzzware README + GHSA-p86r-gc4r-4mq3
+CVE-2021-3323,zephyrproject-rtos/zephyr,commit,f729f82171f3,Fuzzware bug-details README (PR 31971)
+CVE-2021-3329,zephyrproject-rtos/zephyr,commit,9d5c36da8293,Fuzzware bug-details README (PR 39550)
+CVE-2021-3330,zephyrproject-rtos/zephyr,commit,a980762f70d7,Fuzzware bug-details README (part of PR 31908)
+CVE-2020-12140,contiki-ng/contiki-ng,pr,1662,NVD Patch ref (Fuzzware README: commit ea66afaa5777)
+CVE-2020-12141,contiki-ng/contiki-ng,commit,12c824386ab6,NVD Patch ref + Fuzzware README
+CVE-2022-41873,contiki-ng/contiki-ng,pr,2081,NVD Patch ref (GHSA-m5cj-fw8m-ffgf)
+CVE-2022-41972,contiki-ng/contiki-ng,pr,2253,NVD Patch ref (GHSA-24xp-g5gf-6vvm)
+CVE-2023-23609,contiki-ng/contiki-ng,pr,2254,NVD Patch ref (GHSA-qr4q-6h3m-h3g7)
+CVE-2023-28116,contiki-ng/contiki-ng,pr,2398,NVD Patch ref (GHSA-m737-4vx6-pfqp)
+CVE-2023-29001,contiki-ng/contiki-ng,pr,2264,NVD Patch ref (GHSA-7p75-mf53-ffwm)
+CVE-2023-31129,contiki-ng/contiki-ng,pr,2271,NVD ref + GHSA-x29r-5qjg-75mq (Patch)
+CVE-2022-39274,Lora-net/LoRaMac-node,commit,e851b079c82b,NVD Patch ref (GHSA-7vv8-73pc-63c2)
+CVE-2023-24817,RIOT-OS/RIOT,commit,34dc1757f562,NVD Patch ref (GHSA-xjgw-7638-29g5)
+CVE-2023-24818,RIOT-OS/RIOT,commit,0bec3e245ed3,NVD Patch ref (PR 18817)
+CVE-2023-24818,RIOT-OS/RIOT,commit,17c70f7ee0b1,NVD Patch ref (PR 18817)
+CVE-2023-24818,RIOT-OS/RIOT,commit,aa27ed71fa3e,NVD Patch ref (PR 18817)
+CVE-2023-24819,RIOT-OS/RIOT,commit,73615161c01f,NVD Patch ref (PR 18817)
+CVE-2023-24820,RIOT-OS/RIOT,commit,2709fbd827b6,NVD Patch ref (PR 18817)
+CVE-2023-24821,RIOT-OS/RIOT,commit,9728f727e75d,NVD Patch ref (PR 18817)
+CVE-2023-24822,RIOT-OS/RIOT,commit,639c04325de4,NVD Patch ref (PR 18817)
+CVE-2023-24823,RIOT-OS/RIOT,commit,4a081f86616c,NVD Patch ref (PR 18817)
+CVE-2023-24825,RIOT-OS/RIOT,commit,0c522075445a,NVD Patch ref (GHSA-xqm8-xj74-fjw2)
+CVE-2023-24826,RIOT-OS/RIOT,commit,287f030af20e,NVD Patch ref (GHSA-xfj4-9g7w-f4gh)
+CVE-2023-33973,RIOT-OS/RIOT,commit,c9d7863e5664,NVD Patch ref (PR 19678)
+CVE-2023-33974,RIOT-OS/RIOT,commit,31c6191f6196,NVD Patch ref (PR 19679)
+CVE-2023-33975,RIOT-OS/RIOT,commit,1aeb90ee5555,NVD ref (PR 19680)
+CVE-2017-2784,Mbed-TLS/mbedtls,commit,8dbb35ae13c4,"web search (mirror titles 'ECP: Prevent freeing a buffer on stack'); reachable on github.com/Mbed-TLS/mbedtls, ChangeLog names the CVE; branch membership not checked"
+CVE-2017-2784,Mbed-TLS/mbedtls,commit,7dadc2f25990,same as above (second branch copy)

@@ -24,7 +24,7 @@ swap them if you like.
 | T1.1 | Seed CVEs as benchmark entries | E1 | M | done (2026-12-03) |
 | T1.2 | The seeds by hand: condition, patch points, filters, DROP side effects | E3 manual, E4 | M | done (2026-12-04) |
 | T1.3 | CVE inventory | E1, F1 | L | done (2026-12-04); RapidPatch-62 table deferred |
-| T1.4 | Hardware-dependence classification | E5, G3 | L | todo |
+| T1.4 | Hardware-dependence classification | E5, G3 | L | batch 1 done (2026-12-07); pool driver CVEs open |
 | T1.5 ⚠ | Zephyr on `native_sim` in the container | E6 | M | todo |
 | T1.6 | Drop-injection pilot | E6, G2 | L | todo |
 | T1.7 | Patch-point pass and PoC path trace | E2 | M | todo |
@@ -240,3 +240,8 @@ Order and scope are set in T1.12.
   Full ~85-CVE Zephyr pool enumerated in zephyr_advisories_2017-2025.md; fuzzing sets in
   fuzzing_artifacts.md. F1: only ready crash inputs are the 24 Fuzzware/Hoedur .bin
   reproducers. RapidPatch-62 is paper-only -> deferred (fetch PDF table on request).
+- 2026-12-07: T1.4 batch 1 done. All 63 inventory CVEs classified (results/e5/). Strict hw-reg
+  7/63 = 11.1% -> G3 fails on the inventory; 0/63 checks read a register directly (all hw-reg come
+  from ISR/driver placement); hw-reg + driver-reported 20.6%; loose 87.3%. Inventory is parser-heavy:
+  14 driver/USB/CAN CVEs in the Zephyr pool are unclassified (upper bound 27.3% if all hw-reg).
+  Found inventory project errors (41873/41972/23609 are Contiki-NG; verify rows resolved).

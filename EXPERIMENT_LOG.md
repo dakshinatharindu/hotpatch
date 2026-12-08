@@ -323,3 +323,44 @@ pages); main SHAs resolved per-entry via gh (as the seeds).
 
 **Next.** T1.3 complete. Options: pick benchmark batches from here (T1.10), run
 T1.9 to pull reproducer bytes, or T1.4 / T1.7.
+
+## 2026-12-07 — T1.4: hardware-dependence classification (E5, G3)
+
+**Ran.** In the dev container (no `gh`). Fix references from NVD (63 records), Zephyr GHSAs and docs
+pages, GitHub global advisories, and the Fuzzware/Hoedur bug-detail files (pinned commits). Downloaded
+59 fix diffs (Zephyr, Contiki-NG, RIOT, LoRaMac-node, mbed TLS) plus 5 upstream source files to settle
+execution context. Hand-labelled all 64 inventory rows; `classify.py` derives the class.
+Scripts and notes in `experiments/e5_hwstate/`; outputs `results/e5/hw_state.csv`, `summary.json`.
+
+**Result (per CVE, n = 63, all classified).** `hw-reg` 7 (11.1%), `hw-data` 48, `sw` 8.
+- G3 strict (`hw-reg` >= 25%): **fails**, 11.1%. High-confidence labels only: 1/40 (2.5%).
+  Official fixes only: 4/54 (7.4%).
+- `hw-reg` plus driver-reported values: 13 (20.6%). Loose (`hw-reg` + `hw-data`, PAPER_PLAN's
+  wording): 55 (87.3%).
+- **No fix's check reads a peripheral register or DMA descriptor directly (0/63).** All 7 `hw-reg`
+  come from where the check runs: 5 in an ISR (10021 USB MSC on STM32; 1422/1423/1901/1902 BT host
+  code called from the H:4 UART ISR), 2 in a driver (10065 HCI-over-SPI rx, 3806 SPI send).
+- Side-effecting reads on the path: hw 7 (exactly the `hw-reg` set), sw-stream 2 (MQTT 10062/10070:
+  the fixed header is read from the socket one byte at a time while it is decoded), none 54.
+- Fix sources (per CVE): official 54, proposed 4 (3806, 0359, 1422, 1423), AutoPatch excerpt 5
+  (16524, 16528, 16603, 17443, 17445; no upstream fix commit located for these).
+
+**Surprises.**
+- Inventory errors found: CVE-2022-41873, 41972 and 2023-23609 are **Contiki-NG**, not Zephyr; the
+  `verify` rows resolve to Contiki-NG (28116, 29001, 31129), RIOT (248xx, 33973/74/75) and Zephyr
+  (0359). inventory.csv not edited (T1.4 scope); labels.csv carries the corrected project.
+- CVE-2023-1422 and 1423 have **no NVD record** and no GHSA; only Hoedur's write-ups.
+- Zephyr's 2022 docs page shows 0397's title for CVE-2022-3806.
+- PR 56709 (atomic take of `sent_cmd`) is credited to 1901/1902 by Zephyr's docs page, while the
+  GHSAs list only a proposed fix in `hci_cmd_done`.
+- 10066 is `sw` under the strict rule although its condition is a transport send failure reported by
+  the driver (`driver-reported`); 10028 lives under `drivers/` but is a syscall verifier (`sw`).
+
+**Selection-bias check.** inventory.csv was built for PoC availability and is parser-heavy. A
+component-name scan of the 85-CVE Zephyr pool (`zephyr_advisories_2017-2025.md`) finds 14 USB / CAN /
+IPM / peripheral-driver CVEs (3625, 3835, 3861, 3966, 2022-2741, 3725, 4259, 4263, 4265, 5139, 5184,
+5563, 5779, 6249), none in the inventory. Upper bound if all 14 were `hw-reg` and added:
+(7 + 14) / (63 + 14) = 27.3%. So G3's verdict depends on the population, not just the labels.
+
+**Next.** Your call: accept G3-strict as failed on the PoC-backed set, or classify the 14 pool driver
+CVEs (a T1.4 batch 2) before T1.12. Then T1.7 / T1.9 / T1.10.
