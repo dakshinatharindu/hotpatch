@@ -24,7 +24,7 @@ swap them if you like.
 | T1.1 | Seed CVEs as benchmark entries | E1 | M | done (2026-12-03) |
 | T1.2 | The seeds by hand: condition, patch points, filters, DROP side effects | E3 manual, E4 | M | done (2026-12-04) |
 | T1.3 | CVE inventory | E1, F1 | L | done (2026-12-04); RapidPatch-62 table deferred |
-| T1.4 | Hardware-dependence classification | E5, G3 | L | batch 1 done (2026-12-07); pool driver CVEs open |
+| T1.4 | Hardware-dependence classification | E5, G3 | L | batches 1–3 done (2026-12-08); G3 population for T1.12 |
 | T1.5 ⚠ | Zephyr on `native_sim` in the container | E6 | M | todo |
 | T1.6 | Drop-injection pilot | E6, G2 | L | todo |
 | T1.7 | Patch-point pass and PoC path trace | E2 | M | todo |
@@ -245,3 +245,12 @@ Order and scope are set in T1.12.
   from ISR/driver placement); hw-reg + driver-reported 20.6%; loose 87.3%. Inventory is parser-heavy:
   14 driver/USB/CAN CVEs in the Zephyr pool are unclassified (upper bound 27.3% if all hw-reg).
   Found inventory project errors (41873/41972/23609 are Contiki-NG; verify rows resolved).
+- 2026-12-08: T1.4 batch 2 done. The 14 name-selected Zephyr-pool driver/USB/CAN/IPM CVEs
+  classified (labels_pool.csv). Strict hw-reg: pool 11/14 = 78.6% (passes), inventory 7/63 = 11.1%,
+  union 18/77 = 23.4% (fails by 2; biased up). First mmio checks: 2741, 5563 (CAN ISRs). Most
+  driver hw-reg is placement only. New column context_platform_dependent; without those rows the
+  union is 14.3%. 52 pool CVEs unlabelled: 15 would need to be hw-reg for G3 over all 129.
+- 2026-12-08: T1.4 batch 3 done. The 6 BT Link Layer pool CVEs (labels_pool_btll.csv) are all
+  hw-reg via ISR: the controller's rx path runs as a mayfly in the RTC0 ISR; checks read RAM, 0 mmio.
+  Strict hw-reg over inventory + batches 2-3: 24/83 = 28.9% (passes; biased up). Inventory alone
+  11.1%. 12890 is an incomplete fix of 3432. 46 pool CVEs unlabelled (9 hw-reg needed over 129).

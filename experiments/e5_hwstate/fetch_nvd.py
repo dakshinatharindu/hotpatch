@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""T1.4 step 1: fetch the NVD record of every inventory CVE (raw JSON, untrusted data).
+"""T1.4 step 1: fetch the NVD record of every CVE in a csv with a `cve` column
+(default: the inventory; raw JSON, untrusted data).
 
 Used only to find each CVE's fix reference (patch commit / PR / advisory).
 Output: third_party/e5-refs/nvd/<CVE>.json  (git-ignored, re-fetchable).

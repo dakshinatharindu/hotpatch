@@ -145,3 +145,46 @@ One line of rationale per choice. Newest at the bottom.
 - **Fix references come from NVD, GHSA, Zephyr docs pages and the Fuzzware/Hoedur READMEs**, recorded
   per CVE in `fix_refs.csv`. The Fuzzware README gives per-CVE commits inside PR 31908. Rationale: no
   `gh` in the container; every reference has a named source.
+
+## Hardware-dependence classification, batch 2 (2026-12-08, T1.4)
+
+- **Batch 2 is the Zephyr-pool CVEs whose component names a driver.** Selection regex
+  `driver|usb|\bcan\b|canbus|ipm|irq|isr` over `zephyr_advisories_2017-2025.md`, inventory excluded:
+  14 CVEs, in `labels_pool.csv`. `classify.py` rejects a label file that differs from the regex's set.
+  Rationale: tests batch 1's selection-bias question with a rule anyone can re-run.
+- **Simulation-only drivers are not `driver`.** The native_posix USB/IP code in 4265 drives no
+  device; its input is a TCP socket. Rationale: a hotpatch on deployed firmware never meets that code.
+- **A CVE with several checks is labelled by its most hardware-dependent check**; the notes name the
+  others. Only 4265 would change class under the opposite choice (RNDIS EP0 handler `isr` vs.
+  USB/IP `hw-data`); batch 1's multi-check rows (e.g. 10021, 10028, 29001) run all their checks in
+  one context.
+  Rationale: one row per CVE, and the filter has to cover every check the fix adds.
+- **New column `context_platform_dependent` (y/n)**, also filled for batch 1 (y: 10021, 1901, 1902).
+  `y` when the ISR-vs-thread context depends on which board driver calls the code. 1422/1423 stay `n`:
+  the bug is in the H:4 driver itself. A new G3 reading drops those `hw-reg` rows whose only reason is a
+  platform-dependent context. Rationale: shows how much of `hw-reg` rests on choosing the STM32 USB
+  driver or the H:4 UART driver.
+- **Populations are reported separately**: inventory, pool batch 2, and their union, which is
+  flagged as biased upward (batch 2 was picked by name). Which population decides G3 is left to T1.12.
+  Rationale: the union is not a sample of anything.
+- **The unlabelled rest of the pool is bounded in `summary.json`** (`rest_of_pool_unlabelled`), not
+  labelled. Rationale: answers "could the rest flip G3?" without a third batch.
+
+## Hardware-dependence classification, batch 3 (2026-12-08, T1.4)
+
+- **Batch 3 is the remaining pool CVEs whose component names BT Link Layer / controller code**
+  (`BT_LL_RE` in `classify.py`; 6 CVEs, `labels_pool_btll.csv`). The regex was written after reading
+  the names, to pick code that may run in an ISR. Rationale: batch 2 flagged these as a possible
+  miss. The selection is post hoc and favours `hw-reg`, so it is reported as its own population.
+- **New `input_channel` value `ble-ll`**: an over-the-air link-layer PDU handled by the controller.
+  `bt-controller` keeps its meaning (HCI traffic from the local controller to the host).
+- **The controller's ULL mayflies count as `isr`.** The fix checks run in `rx_demux`, which the nRF
+  port runs from the RTC0 interrupt handler. Unlike SVC (`exception`), RTC0 is a peripheral interrupt,
+  and a filter there has the same constraints as in any ISR (no blocking; it delays the radio
+  protocol's work). Rationale: the class rule stays as it is. The `mmio` reading already separates
+  checks that read hardware, and it is 0/6 here.
+- **BT LL rows are not platform-dependent.** Both ports of Zephyr's controller (nRF, OpenISA) run
+  ULL_HIGH in an RTC0 ISR. A vendor or external controller is different code, not the same code in
+  another context.
+- **summary.json keeps inventory + batch 2 next to the new union**, so the batch-2 log numbers stay
+  reproducible.

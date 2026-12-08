@@ -364,3 +364,125 @@ IPM / peripheral-driver CVEs (3625, 3835, 3861, 3966, 2022-2741, 3725, 4259, 426
 
 **Next.** Your call: accept G3-strict as failed on the PoC-backed set, or classify the 14 pool driver
 CVEs (a T1.4 batch 2) before T1.12. Then T1.7 / T1.9 / T1.10.
+
+## 2026-12-08 — T1.4 batch 2: Zephyr-pool driver CVEs (E5, G3)
+
+**Ran.** In the dev container. Selected the 14 pool CVEs by component name (regex now in
+`classify.py`, which checks that `labels_pool.csv` holds exactly that set). Fix references from the
+14 Zephyr GHSAs, the 2021 docs page and NVD (now 77 records). Downloaded 15 fix PRs (16 rows in
+`fix_refs.csv`, as PR 42093 fixes both 3835 and 3966) plus 6 upstream source files to settle context
+(usb_dc_stm32 v2.6.0/v3.3.0, usb_dc_nrfx v2.7.0, usb_transfer.c v2.7.0, can_mcan v3.1.0,
+can_sja1000 v3.4.0). Hand-labelled the 14 rows (`method: manual`). Added a
+`context_platform_dependent` column to both label files. `labels.csv` was rewritten through the csv
+module, so quoting changed on every row; its only value changes are that column and two notes
+(1422/1423). `fetch_refs.sh` and `fetch_nvd.py` now cover batch 2.
+
+**Result (per CVE; `results/e5/summary.json`).**
+
+| reading | inventory (63) | pool batch 2 (14) | union (77, biased up) |
+|---|---|---|---|
+| strict `hw-reg` (G3) | 7 (11.1%) | 11 (78.6%) | 18 (23.4%) |
+| `hw-reg` without platform-dependent context | 4 (6.3%) | 7 (50.0%) | 11 (14.3%) |
+| check reads `mmio` | 0 | 2 (14.3%) | 2 (2.6%) |
+| `hw-reg` or driver-reported value | 13 (20.6%) | 12 (85.7%) | 25 (32.5%) |
+| loose `hw-reg` + `hw-data` | 55 (87.3%) | 12 (85.7%) | 67 (87.0%) |
+| `sw` | 8 | 2 | 10 |
+| strict, high-confidence labels only | 1/40 | 5/8 | 6/48 (12.5%) |
+| strict, official fixes only | 4/54 | 11/14 | 15/68 (22.1%) |
+
+- G3 strict **passes on the pool alone and fails on the union**, 2 CVEs short (20 of 77 needed).
+  Batch 1's upper bound (27.3%, if all 14 were `hw-reg`) did not materialize: 11 of 14 are.
+- Pool `hw-reg` reasons: isr 4 (3625, 3835, 3861, 4265; all USB EP0 handlers, all
+  platform-dependent), driver 5 (4259, 4263, 5139, 5184, 5779), mmio+isr 2 (2741, 5563).
+  `hw-data` 1 (3966), `sw` 2 (3725 ISO-TP send, 6249 syscall verifier).
+- Zephyr only (from `by_class_and_project`): inventory 7/36 (19.4%), union 18/50 (36.0%). Every
+  non-Zephyr inventory CVE (27) is `hw-data` or `sw`.
+- Side-effecting reads in the pool: hw 3 (3625: EP0 data stage pulled packet by packet into the
+  overflowing buffer; 2741: acknowledging a message-RAM element pops the RX FIFO; 5563: the ISR reads
+  the SJA1000 interrupt register, clear-on-read, before the checked handler), none 11.
+
+**Surprises.**
+- **First checks that read a register: 2741 and 5563.** 2741 (M_CAN) checks the RTR bit and filter
+  index copied out of message RAM inside `can_mcan_line_1_isr`, looping on RXF0S. 5563 (SJA1000) reads
+  SR.BS in the error-warning IRQ handler. Both are CAN; no USB check reads a register.
+- **Most driver `hw-reg` is placement, not hardware state.** 4 of the 5 `driver` rows (4263, 5139,
+  5184, 5779) check caller arguments only (lengths, a signed size, a filter id).
+- **The class follows where the fix puts the check.** 6249 and 5184 are the same signed-size IPM bug
+  class; 6249 was fixed in the generic syscall memory verifier (`sw`), 5184 inside each driver (`hw-reg`).
+- **One PR, two classes.** PR 42093 fixes 3835 (EP0 class handler: ISR on STM32, so `hw-reg`) and
+  3966 (bulk-OUT completion callback: `usb_transfer.c` moves it to the USB work queue whenever it is
+  called in an ISR, so thread on every board, `hw-data`).
+- USB EP0 context is board-dependent: `usb_dc_stm32` (v2.1.0, v2.6.0, v3.3.0) calls endpoint
+  callbacks from its ISR; `usb_dc_nrfx` (v2.7.0) from a work-queue thread. 4 of the pool's 11
+  `hw-reg` rest on that.
+
+**Rest of the pool (bound, not measured).** 52 pool CVEs are in neither set. For strict G3 to pass on
+inventory + the whole pool (129), 15 of those 52 would have to be `hw-reg`. Six of them name BT Link
+Layer code (3430, 3431, 3432, 3433, 2024-4785, 2025-12890), which may run in the LLL ISR; the name
+regex did not select them and their context was not checked.
+
+**Next.** Your call for T1.12: which population decides G3 (inventory: fail; pool: pass; union: fail
+by 2). Optionally a small batch 3 on the six BT LL CVEs: if at least 3 of them are `hw-reg`, the union
+plus those six passes (21/83 = 25.3%), again on a name-selected set. Then T1.7 / T1.9 / T1.10.
+
+## 2026-12-08 — T1.4 batch 3: Zephyr-pool BT Link Layer CVEs (E5, G3)
+
+**Ran.** In the dev container. Selected the 6 remaining pool CVEs whose component names BT Link Layer
+/ controller code (`BT_LL_RE`, written after reading the names): 2021-3430, 3431, 3432, 3433,
+2024-4785, 2025-12890. Sources: their 6 Zephyr GHSAs (each names its main-branch fix PR) and NVD (now
+83 records). Downloaded 5 fix PRs (33272, 33340, 33278 for both 3432 and 3433, 72608, 89955) plus 17
+controller source files at v2.5.0, v3.6.0 and v4.1.0 to trace the execution context.
+Hand-labelled the 6 rows in `labels_pool_btll.csv` (`method: manual`). `classify.py` reports batch 3
+as its own population, plus inventory + batches 2–3.
+
+**Context traced.** At every version read, the fix's check runs on the controller's rx path:
+`ull_rx_sched` → `rx_demux` (a ULL_HIGH mayfly) → `ull_conn_setup` → `ull_slave_setup` /
+`ull_periph_setup` (3432, 3433, 12890), or → `ull_conn_rx` → `ctrl_rx` (3430, 3431) or → `ull_cp_rx`
+→ `llcp_rr_rx` / `llcp_lr_rx` → the conn-update FSM (4785). The nRF port runs ULL_HIGH mayflies
+from `rtc0_nrf5_isr` (v2.5.0, v3.6.0, v4.1.0); the OpenISA port runs them from its RTC0 ISR (v2.5.0).
+So every check is in interrupt context on every port, and every check reads RAM.
+
+**Result (per CVE; `results/e5/summary.json`).** Batch 3: `hw-reg` 6/6, all via `isr`, `mmio` 0/6,
+high confidence, official fixes. By what the checks read: 4 read PDU fields (3432, 3433, 4785, 12890);
+2 read procedure state (3430 conn-param state, 3431 the new `txn_lock`). Side-effecting reads: none
+(the radio has already written the whole PDU to RAM).
+
+| reading | inventory (63) | batch 2 (14) | batch 3 (6) | inv + 2 + 3 (83, biased up) |
+|---|---|---|---|---|
+| strict `hw-reg` (G3) | 7 (11.1%) | 11 (78.6%) | 6 (100%) | 24 (28.9%) |
+| without platform-dependent context | 4 (6.3%) | 7 (50.0%) | 6 | 17 (20.5%) |
+| check reads `mmio` | 0 | 2 | 0 | 2 (2.4%) |
+| `hw-reg` or driver-reported value | 13 (20.6%) | 12 | 6 | 31 (37.3%) |
+| loose `hw-reg` + `hw-data` | 55 (87.3%) | 12 | 6 | 73 (88.0%) |
+| strict, high-confidence only | 1/40 | 5/8 | 6/6 | 12/54 (22.2%) |
+| strict, official fixes only | 4/54 | 11/14 | 6/6 | 21/74 (28.4%) |
+
+- G3 strict **passes on inventory + batches 2–3 (28.9%)** and still fails on the inventory alone
+  (11.1%). The pass rests on the 6 BT LL rows: without them it is 18/77 (23.4%, the batch-2 union).
+  If the mayfly ISR were not counted as `isr`, batch 3 would be 4 `hw-data` + 2 `sw`, and the union
+  would be 18/83 (21.7%).
+- Under the two stricter readings the union fails: high-confidence labels only 22.2%; without
+  platform-dependent context 20.5%.
+- Zephyr only (from `by_class_and_project`): 24/56 (42.9%) over inventory + batches 2–3.
+- `hw-reg` reasons over the 83: isr 15, driver 7, mmio+isr 2.
+
+**Surprises.**
+- **12890 is an incomplete fix of 3432.** PR 33278 (2021) rejected `interval == 0` in the peripheral's
+  CONNECT_IND setup; PR 89955 (2025) widens the same check to `[BT_HCI_LE_INTERVAL_MIN, MAX]`, because
+  interval 1 (with channel map 0x7CFFFFFFFF) still crashed (an assert in `lll_peripheral.c`
+  `prepare_cb`, "Fault during interrupt handling"). The 12890 GHSA publishes the CONNECT_IND LLData
+  bytes (addresses omitted), a near-complete public PoC for F1.
+- **4785's check is earlier than its crash.** The division by zero happens at the update instant
+  (`cu_update_conn_parameters` → `ull_conn_update_parameters`), but the fix validates the
+  LL_CONNECTION_UPDATE_IND fields at receipt and terminates the link.
+- **3430 and 3431 are protocol-state bugs**, fixed by dropping a duplicate request instead of
+  asserting. Their checks read no input bytes. 3431 adds a per-connection lock that is cleared when
+  the peer acknowledges the response.
+- The ISR here is deferred work: the controller's upper link layer runs in the RTC0 interrupt by
+  design. So `isr` here says when the filter would run, not that it reads hardware state.
+
+**Rest of the pool (bound).** 46 pool CVEs remain unlabelled. For strict G3 over inventory + the whole
+pool (129) to pass, 9 of them would have to be `hw-reg`.
+
+**Next.** Your call for T1.12: which population decides G3, and whether ISR placement without a
+register read (batch 3, the USB EP0 rows) should count. Then T1.7 / T1.9 / T1.10.

@@ -1,128 +1,591 @@
 {
-  "rows": 64,
-  "cves": 63,
-  "classified_cves": 63,
-  "unclassified_cves": 0,
-  "by_class": {
-    "hw-data": 48,
-    "hw-reg": 7,
-    "sw": 8
-  },
-  "by_project_classified": {
-    "contiki-ng": 8,
-    "freertos (secure sockets)": 1,
-    "freertos-plus-tcp": 2,
-    "loramac-node": 1,
-    "mbedtls": 1,
-    "picotcp": 2,
-    "riot": 12,
-    "zephyr": 36
-  },
   "G3_threshold_pct": 25,
-  "readings": {
-    "strict_hw_reg (TASKS T1.4: decides G3)": {
-      "n": 7,
-      "of": 63,
-      "pct": 11.1
+  "selection_regex": {
+    "zephyr-pool (batch 2)": "driver|usb|\\bcan\\b|canbus|ipm|irq|isr",
+    "zephyr-pool-btll (batch 3)": "\\bLL\\b|LL_|CONNECT_IND|link layer|controller|peripheral connection"
+  },
+  "populations": {
+    "inventory": {
+      "cves": 63,
+      "classified_cves": 63,
+      "unclassified_cves": 0,
+      "by_class": {
+        "hw-data": 48,
+        "hw-reg": 7,
+        "sw": 8
+      },
+      "readings": {
+        "strict_hw_reg (TASKS T1.4: decides G3)": {
+          "n": 7,
+          "of": 63,
+          "pct": 11.1
+        },
+        "hw_reg_without_platform_dependent_context": {
+          "n": 4,
+          "of": 63,
+          "pct": 6.3
+        },
+        "hw_reg_predicate_reads_mmio": {
+          "n": 0,
+          "of": 63,
+          "pct": 0.0
+        },
+        "hw_reg_or_driver_reported_value": {
+          "n": 13,
+          "of": 63,
+          "pct": 20.6
+        },
+        "loose_hw_reg_or_hw_data (PAPER_PLAN wording)": {
+          "n": 55,
+          "of": 63,
+          "pct": 87.3
+        },
+        "sw": {
+          "n": 8,
+          "of": 63,
+          "pct": 12.7
+        }
+      },
+      "G3_strict_pass": false,
+      "strict_hw_reg_high_confidence_only": {
+        "n": 1,
+        "of": 40,
+        "pct": 2.5
+      },
+      "strict_hw_reg_official_fixes_only": {
+        "n": 4,
+        "of": 54,
+        "pct": 7.4
+      },
+      "hw_reg_reasons": {
+        "driver": 2,
+        "isr": 5
+      },
+      "hw_reg_cves": [
+        "CVE-2020-10021 (isr, platform-dependent)",
+        "CVE-2020-10065 (driver)",
+        "CVE-2022-3806 (driver)",
+        "CVE-2023-1422 (isr)",
+        "CVE-2023-1423 (isr)",
+        "CVE-2023-1901 (isr, platform-dependent)",
+        "CVE-2023-1902 (isr, platform-dependent)"
+      ],
+      "fix_kind": {
+        "excerpt": 5,
+        "official": 54,
+        "proposed": 4
+      },
+      "hw_value": {
+        "driver-reported": 8,
+        "none": 55
+      },
+      "check_context": {
+        "driver": 2,
+        "exception": 1,
+        "isr": 5,
+        "thread": 55
+      },
+      "side_effect_read": {
+        "hw": 7,
+        "none": 54,
+        "sw-stream": 2
+      },
+      "confidence": {
+        "high": 40,
+        "low": 4,
+        "medium": 19
+      },
+      "by_class_and_project": {
+        "contiki-ng": {
+          "hw-data": 7,
+          "sw": 1
+        },
+        "freertos (secure sockets)": {
+          "sw": 1
+        },
+        "freertos-plus-tcp": {
+          "hw-data": 2
+        },
+        "loramac-node": {
+          "hw-data": 1
+        },
+        "mbedtls": {
+          "hw-data": 1
+        },
+        "picotcp": {
+          "hw-data": 2
+        },
+        "riot": {
+          "hw-data": 10,
+          "sw": 2
+        },
+        "zephyr": {
+          "hw-data": 25,
+          "hw-reg": 7,
+          "sw": 4
+        }
+      }
     },
-    "hw_reg_predicate_reads_mmio_only": {
-      "n": 0,
-      "of": 63,
-      "pct": 0.0
+    "zephyr_pool_batch2": {
+      "cves": 14,
+      "classified_cves": 14,
+      "unclassified_cves": 0,
+      "by_class": {
+        "hw-data": 1,
+        "hw-reg": 11,
+        "sw": 2
+      },
+      "readings": {
+        "strict_hw_reg (TASKS T1.4: decides G3)": {
+          "n": 11,
+          "of": 14,
+          "pct": 78.6
+        },
+        "hw_reg_without_platform_dependent_context": {
+          "n": 7,
+          "of": 14,
+          "pct": 50.0
+        },
+        "hw_reg_predicate_reads_mmio": {
+          "n": 2,
+          "of": 14,
+          "pct": 14.3
+        },
+        "hw_reg_or_driver_reported_value": {
+          "n": 12,
+          "of": 14,
+          "pct": 85.7
+        },
+        "loose_hw_reg_or_hw_data (PAPER_PLAN wording)": {
+          "n": 12,
+          "of": 14,
+          "pct": 85.7
+        },
+        "sw": {
+          "n": 2,
+          "of": 14,
+          "pct": 14.3
+        }
+      },
+      "G3_strict_pass": true,
+      "strict_hw_reg_high_confidence_only": {
+        "n": 5,
+        "of": 8,
+        "pct": 62.5
+      },
+      "strict_hw_reg_official_fixes_only": {
+        "n": 11,
+        "of": 14,
+        "pct": 78.6
+      },
+      "hw_reg_reasons": {
+        "driver": 5,
+        "isr": 4,
+        "mmio+isr": 2
+      },
+      "hw_reg_cves": [
+        "CVE-2021-3625 (isr, platform-dependent)",
+        "CVE-2021-3835 (isr, platform-dependent)",
+        "CVE-2021-3861 (isr, platform-dependent)",
+        "CVE-2022-2741 (mmio+isr)",
+        "CVE-2023-4259 (driver)",
+        "CVE-2023-4263 (driver)",
+        "CVE-2023-4265 (isr, platform-dependent)",
+        "CVE-2023-5139 (driver)",
+        "CVE-2023-5184 (driver)",
+        "CVE-2023-5563 (mmio+isr)",
+        "CVE-2023-5779 (driver)"
+      ],
+      "fix_kind": {
+        "official": 14
+      },
+      "hw_value": {
+        "driver-reported": 1,
+        "mmio": 2,
+        "none": 11
+      },
+      "check_context": {
+        "driver": 5,
+        "isr": 6,
+        "thread": 3
+      },
+      "side_effect_read": {
+        "hw": 3,
+        "none": 11
+      },
+      "confidence": {
+        "high": 8,
+        "low": 1,
+        "medium": 5
+      },
+      "by_class_and_project": {
+        "zephyr": {
+          "hw-data": 1,
+          "hw-reg": 11,
+          "sw": 2
+        }
+      }
     },
-    "hw_reg_or_driver_reported_value": {
-      "n": 13,
-      "of": 63,
-      "pct": 20.6
+    "zephyr_pool_batch3_bt_ll": {
+      "cves": 6,
+      "classified_cves": 6,
+      "unclassified_cves": 0,
+      "by_class": {
+        "hw-reg": 6
+      },
+      "readings": {
+        "strict_hw_reg (TASKS T1.4: decides G3)": {
+          "n": 6,
+          "of": 6,
+          "pct": 100.0
+        },
+        "hw_reg_without_platform_dependent_context": {
+          "n": 6,
+          "of": 6,
+          "pct": 100.0
+        },
+        "hw_reg_predicate_reads_mmio": {
+          "n": 0,
+          "of": 6,
+          "pct": 0.0
+        },
+        "hw_reg_or_driver_reported_value": {
+          "n": 6,
+          "of": 6,
+          "pct": 100.0
+        },
+        "loose_hw_reg_or_hw_data (PAPER_PLAN wording)": {
+          "n": 6,
+          "of": 6,
+          "pct": 100.0
+        },
+        "sw": {
+          "n": 0,
+          "of": 6,
+          "pct": 0.0
+        }
+      },
+      "G3_strict_pass": true,
+      "strict_hw_reg_high_confidence_only": {
+        "n": 6,
+        "of": 6,
+        "pct": 100.0
+      },
+      "strict_hw_reg_official_fixes_only": {
+        "n": 6,
+        "of": 6,
+        "pct": 100.0
+      },
+      "hw_reg_reasons": {
+        "isr": 6
+      },
+      "hw_reg_cves": [
+        "CVE-2021-3430 (isr)",
+        "CVE-2021-3431 (isr)",
+        "CVE-2021-3432 (isr)",
+        "CVE-2021-3433 (isr)",
+        "CVE-2024-4785 (isr)",
+        "CVE-2025-12890 (isr)"
+      ],
+      "fix_kind": {
+        "official": 6
+      },
+      "hw_value": {
+        "none": 6
+      },
+      "check_context": {
+        "isr": 6
+      },
+      "side_effect_read": {
+        "none": 6
+      },
+      "confidence": {
+        "high": 6
+      },
+      "by_class_and_project": {
+        "zephyr": {
+          "hw-reg": 6
+        }
+      }
     },
-    "loose_hw_reg_or_hw_data (PAPER_PLAN wording)": {
-      "n": 55,
-      "of": 63,
-      "pct": 87.3
+    "inventory_plus_pool_batch2 (biased up: batch 2 was selected by component name)": {
+      "cves": 77,
+      "classified_cves": 77,
+      "unclassified_cves": 0,
+      "by_class": {
+        "hw-data": 49,
+        "hw-reg": 18,
+        "sw": 10
+      },
+      "readings": {
+        "strict_hw_reg (TASKS T1.4: decides G3)": {
+          "n": 18,
+          "of": 77,
+          "pct": 23.4
+        },
+        "hw_reg_without_platform_dependent_context": {
+          "n": 11,
+          "of": 77,
+          "pct": 14.3
+        },
+        "hw_reg_predicate_reads_mmio": {
+          "n": 2,
+          "of": 77,
+          "pct": 2.6
+        },
+        "hw_reg_or_driver_reported_value": {
+          "n": 25,
+          "of": 77,
+          "pct": 32.5
+        },
+        "loose_hw_reg_or_hw_data (PAPER_PLAN wording)": {
+          "n": 67,
+          "of": 77,
+          "pct": 87.0
+        },
+        "sw": {
+          "n": 10,
+          "of": 77,
+          "pct": 13.0
+        }
+      },
+      "G3_strict_pass": false,
+      "strict_hw_reg_high_confidence_only": {
+        "n": 6,
+        "of": 48,
+        "pct": 12.5
+      },
+      "strict_hw_reg_official_fixes_only": {
+        "n": 15,
+        "of": 68,
+        "pct": 22.1
+      },
+      "hw_reg_reasons": {
+        "driver": 7,
+        "isr": 9,
+        "mmio+isr": 2
+      },
+      "hw_reg_cves": [
+        "CVE-2020-10021 (isr, platform-dependent)",
+        "CVE-2020-10065 (driver)",
+        "CVE-2022-3806 (driver)",
+        "CVE-2023-1422 (isr)",
+        "CVE-2023-1423 (isr)",
+        "CVE-2023-1901 (isr, platform-dependent)",
+        "CVE-2023-1902 (isr, platform-dependent)",
+        "CVE-2021-3625 (isr, platform-dependent)",
+        "CVE-2021-3835 (isr, platform-dependent)",
+        "CVE-2021-3861 (isr, platform-dependent)",
+        "CVE-2022-2741 (mmio+isr)",
+        "CVE-2023-4259 (driver)",
+        "CVE-2023-4263 (driver)",
+        "CVE-2023-4265 (isr, platform-dependent)",
+        "CVE-2023-5139 (driver)",
+        "CVE-2023-5184 (driver)",
+        "CVE-2023-5563 (mmio+isr)",
+        "CVE-2023-5779 (driver)"
+      ],
+      "fix_kind": {
+        "excerpt": 5,
+        "official": 68,
+        "proposed": 4
+      },
+      "hw_value": {
+        "driver-reported": 9,
+        "mmio": 2,
+        "none": 66
+      },
+      "check_context": {
+        "driver": 7,
+        "exception": 1,
+        "isr": 11,
+        "thread": 58
+      },
+      "side_effect_read": {
+        "hw": 10,
+        "none": 65,
+        "sw-stream": 2
+      },
+      "confidence": {
+        "high": 48,
+        "low": 5,
+        "medium": 24
+      },
+      "by_class_and_project": {
+        "contiki-ng": {
+          "hw-data": 7,
+          "sw": 1
+        },
+        "freertos (secure sockets)": {
+          "sw": 1
+        },
+        "freertos-plus-tcp": {
+          "hw-data": 2
+        },
+        "loramac-node": {
+          "hw-data": 1
+        },
+        "mbedtls": {
+          "hw-data": 1
+        },
+        "picotcp": {
+          "hw-data": 2
+        },
+        "riot": {
+          "hw-data": 10,
+          "sw": 2
+        },
+        "zephyr": {
+          "hw-data": 26,
+          "hw-reg": 18,
+          "sw": 6
+        }
+      }
     },
-    "sw": {
-      "n": 8,
-      "of": 63,
-      "pct": 12.7
+    "inventory_plus_pool_batches2_3 (biased up: batches 2-3 were selected by component name)": {
+      "cves": 83,
+      "classified_cves": 83,
+      "unclassified_cves": 0,
+      "by_class": {
+        "hw-data": 49,
+        "hw-reg": 24,
+        "sw": 10
+      },
+      "readings": {
+        "strict_hw_reg (TASKS T1.4: decides G3)": {
+          "n": 24,
+          "of": 83,
+          "pct": 28.9
+        },
+        "hw_reg_without_platform_dependent_context": {
+          "n": 17,
+          "of": 83,
+          "pct": 20.5
+        },
+        "hw_reg_predicate_reads_mmio": {
+          "n": 2,
+          "of": 83,
+          "pct": 2.4
+        },
+        "hw_reg_or_driver_reported_value": {
+          "n": 31,
+          "of": 83,
+          "pct": 37.3
+        },
+        "loose_hw_reg_or_hw_data (PAPER_PLAN wording)": {
+          "n": 73,
+          "of": 83,
+          "pct": 88.0
+        },
+        "sw": {
+          "n": 10,
+          "of": 83,
+          "pct": 12.0
+        }
+      },
+      "G3_strict_pass": true,
+      "strict_hw_reg_high_confidence_only": {
+        "n": 12,
+        "of": 54,
+        "pct": 22.2
+      },
+      "strict_hw_reg_official_fixes_only": {
+        "n": 21,
+        "of": 74,
+        "pct": 28.4
+      },
+      "hw_reg_reasons": {
+        "driver": 7,
+        "isr": 15,
+        "mmio+isr": 2
+      },
+      "hw_reg_cves": [
+        "CVE-2020-10021 (isr, platform-dependent)",
+        "CVE-2020-10065 (driver)",
+        "CVE-2022-3806 (driver)",
+        "CVE-2023-1422 (isr)",
+        "CVE-2023-1423 (isr)",
+        "CVE-2023-1901 (isr, platform-dependent)",
+        "CVE-2023-1902 (isr, platform-dependent)",
+        "CVE-2021-3625 (isr, platform-dependent)",
+        "CVE-2021-3835 (isr, platform-dependent)",
+        "CVE-2021-3861 (isr, platform-dependent)",
+        "CVE-2022-2741 (mmio+isr)",
+        "CVE-2023-4259 (driver)",
+        "CVE-2023-4263 (driver)",
+        "CVE-2023-4265 (isr, platform-dependent)",
+        "CVE-2023-5139 (driver)",
+        "CVE-2023-5184 (driver)",
+        "CVE-2023-5563 (mmio+isr)",
+        "CVE-2023-5779 (driver)",
+        "CVE-2021-3430 (isr)",
+        "CVE-2021-3431 (isr)",
+        "CVE-2021-3432 (isr)",
+        "CVE-2021-3433 (isr)",
+        "CVE-2024-4785 (isr)",
+        "CVE-2025-12890 (isr)"
+      ],
+      "fix_kind": {
+        "excerpt": 5,
+        "official": 74,
+        "proposed": 4
+      },
+      "hw_value": {
+        "driver-reported": 9,
+        "mmio": 2,
+        "none": 72
+      },
+      "check_context": {
+        "driver": 7,
+        "exception": 1,
+        "isr": 17,
+        "thread": 58
+      },
+      "side_effect_read": {
+        "hw": 10,
+        "none": 71,
+        "sw-stream": 2
+      },
+      "confidence": {
+        "high": 54,
+        "low": 5,
+        "medium": 24
+      },
+      "by_class_and_project": {
+        "contiki-ng": {
+          "hw-data": 7,
+          "sw": 1
+        },
+        "freertos (secure sockets)": {
+          "sw": 1
+        },
+        "freertos-plus-tcp": {
+          "hw-data": 2
+        },
+        "loramac-node": {
+          "hw-data": 1
+        },
+        "mbedtls": {
+          "hw-data": 1
+        },
+        "picotcp": {
+          "hw-data": 2
+        },
+        "riot": {
+          "hw-data": 10,
+          "sw": 2
+        },
+        "zephyr": {
+          "hw-data": 26,
+          "hw-reg": 24,
+          "sw": 6
+        }
+      }
     }
   },
-  "strict_hw_reg_high_confidence_only": {
-    "n": 1,
-    "of": 40,
-    "pct": 2.5
-  },
-  "strict_hw_reg_official_fixes_only": {
-    "n": 4,
-    "of": 54,
-    "pct": 7.4
-  },
-  "fix_kind": {
-    "excerpt": 5,
-    "official": 54,
-    "proposed": 4
-  },
-  "hw_value": {
-    "driver-reported": 8,
-    "none": 55
-  },
-  "by_class_and_project": {
-    "contiki-ng": {
-      "hw-data": 7,
-      "sw": 1
-    },
-    "freertos (secure sockets)": {
-      "sw": 1
-    },
-    "freertos-plus-tcp": {
-      "hw-data": 2
-    },
-    "loramac-node": {
-      "hw-data": 1
-    },
-    "mbedtls": {
-      "hw-data": 1
-    },
-    "picotcp": {
-      "hw-data": 2
-    },
-    "riot": {
-      "hw-data": 10,
-      "sw": 2
-    },
-    "zephyr": {
-      "hw-data": 25,
-      "hw-reg": 7,
-      "sw": 4
-    }
-  },
-  "hw_reg_reasons": {
-    "isr": 5,
-    "driver": 2
-  },
-  "side_effect_read": {
-    "hw": 7,
-    "none": 54,
-    "sw-stream": 2
-  },
-  "check_context": {
-    "driver": 2,
-    "exception": 1,
-    "isr": 5,
-    "thread": 55
-  },
-  "confidence": {
-    "high": 40,
-    "low": 4,
-    "medium": 19
-  },
-  "hw_reg_cves": [
-    "CVE-2020-10021 (isr)",
-    "CVE-2020-10065 (driver)",
-    "CVE-2022-3806 (driver)",
-    "CVE-2023-1422 (isr)",
-    "CVE-2023-1423 (isr)",
-    "CVE-2023-1901 (isr)",
-    "CVE-2023-1902 (isr)"
-  ],
-  "G3_strict_pass": false
+  "rest_of_pool_unlabelled": {
+    "unlabelled_cves": 46,
+    "hw_reg_needed_among_them_for_G3_over_inventory_plus_full_pool": 9,
+    "of_total": 129
+  }
 }
